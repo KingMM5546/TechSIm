@@ -1,5 +1,13 @@
 # TechSim · Neighborhood Repairs
 
+**[Download Build 4 for Windows x64](https://github.com/KingMM5546/TechSim/releases/download/v0.4.0/TechSim-Build-4-Windows.zip)** · [Release notes and checksums](https://github.com/KingMM5546/TechSim/releases/tag/v0.4.0) · [Continue development on a new PC](HANDOFF.md)
+
+![TechSim After Hours title screen with the workshop lights on at dusk](docs/build4/after-hours.png)
+
+A controller comes in with no power. Compare the pins, open the shell and find out which part of the circuit let your neighbor down. Get it working before pickup and put the money toward Sunday's bills.
+
+**To play**, download the 1.1 GB Windows ZIP above, choose **Extract All**, then open `TechSim.exe` in the extracted folder. Keep `Field Manual` beside it. For a quick bench session choose **Play → Practice → Blind case**. To build from source, start with the [workstation guide](HANDOFF.md). The GitHub source ZIP contains the Godot project. The playable ZIP is attached to the release.
+
 Build 4, After Hours, is an offline Windows x64 game made with Godot 4.7.2 stable and the GL Compatibility renderer. Play with a keyboard and mouse. Run **TechSim.exe** from the extracted playtest or open **project.godot** in the editor.
 
 ## Start on Pine Street
@@ -11,6 +19,8 @@ Build 4, After Hours, is an offline Windows x64 game made with Godot 4.7.2 stabl
 **Practice** provides a separate, fully stocked bench. Choose a known repair or try a blind case on any of the 20 models. Practice leaves the campaign, money and 50 local achievements alone.
 
 **Continue** resumes this computer's run. On a new installation with a verifiable Build 3 campaign, it offers a preview and asks before copying the previous run. Starting a replacement run needs confirmation. Use **Options** for narration, captions, controls, input assistance, the mixer and display settings.
+
+![Checking the left stick on the live ARC R1 input map](docs/build4/input-map.png)
 
 ## Learn the controls
 
