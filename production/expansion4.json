@@ -1,0 +1,360 @@
+{
+ "newspec": [
+  [
+   "spec1",
+   0.45,
+   6.25,
+   "Try the controls. Compare the reading with the reference, then flip the orange switch."
+  ],
+  [
+   "spec1_check",
+   7.95,
+   13.1,
+   "Fit the cover, turn the keepers clockwise, and check all three settings again."
+  ],
+  [
+   "spec2",
+   14.8,
+   20.05,
+   "Warm parts can be healthy. Compare each temperature rise with its own reference."
+  ],
+  [
+   "spec2_check",
+   21.75,
+   26.8,
+   "Check all three loads. A weak response can hide at just one setting."
+  ],
+  [
+   "spec3",
+   28.5,
+   32.9,
+   "Bring the rings into focus. Look for excess scattered light."
+  ],
+  [
+   "spec3_check",
+   34.6,
+   39.55,
+   "Check the full range. One good reading can't confirm a calibration."
+  ],
+  [
+   "spec4",
+   41.25,
+   46.5,
+   "Turn the phase dial until the peaks meet. Then compare the reading."
+  ],
+  [
+   "spec4_check",
+   48.2,
+   53.5,
+   "Wake each mark again. Look for the whole pattern to come back."
+  ]
+ ],
+ "openingHours0": [
+  [
+   "scene_corner",
+   0.5,
+   18.03,
+   "Rosa was my first visitor. She held the door while I brought the bench in, then put a little jar of dog biscuits on the counter. Kit saved the first delivery for the new address. The port crew needs someone with a spectral reader."
+  ],
+  [
+   "scene_freight",
+   20.38,
+   37.91,
+   "The customs tag says contraband. Underneath, somebody wrote a kid's name in marker. Wren's trying to get these things back to the people they belong to. Three devices. No manuals. The spectral reader came with a set of good samples to compare them against."
+  ],
+  [
+   "scene_range",
+   40.26,
+   60.45,
+   "I called the field station to ask how they found me. Turns out the guy who runs the weather tent used to fix tape decks with Wren. These military-grade instruments are going back to work on a civilian survey. One bad reading can send the whole team to the wrong hill."
+  ],
+  [
+   "scene_works",
+   62.8,
+   83.75,
+   "The trams stopped coming here before I was born. You can still see the rails in the floor. We built the new line right along them. From the mezzanine I can see all the way to the glass lab. It's a good place for a clean bench, once we can afford the optics."
+  ]
+ ],
+ "openingHours1": [
+  [
+   "scene_orbit",
+   0.5,
+   19.93,
+   "Jae brought me a camera that's seen sixteen sunrises a day. On its last pass it caught a half-minute of darkness where a bright star should be. The flight team sent the rest of the instruments down. Before they name a discovery, we have to rule out the hardware."
+  ],
+  [
+   "scene_arrival",
+   22.28,
+   40.95,
+   "The samples from the crater feel like china. Run a finger around the rim and every light in the shop gets a little brighter. The machines can't make sense of them. The interference scope can. There's a pattern in there, and it changes when I touch it."
+  ],
+  [
+   "scene_signal",
+   43.3,
+   59.3,
+   "I carried the beacon home and set it where I fixed Maya's controller. Three little pulses. A pause. Then an arc of light all the way over the houses. Bean woke up and barked once. The sky blinked back."
+  ],
+  [
+   "scene_home",
+   61.65,
+   79.18,
+   "Rosa came over for coffee. She asked if I still needed the garage with two shops running across town. I told her about the radio on my bench. It belongs to the kid next door. He wants to learn how to fix it himself."
+  ]
+ ],
+ "worksStory": [
+  [
+   "scene_works",
+   0.35,
+   19.12,
+   "The trams stopped coming here before I was born. You can still see the rails in the floor. We built the new line right along them. From the mezzanine I can see all the way to the glass lab. It's a good place for a clean bench, once we can afford the optics."
+  ]
+ ],
+ "contractFace": [
+  [
+   "spec_loop",
+   0.45,
+   5.9,
+   "I’ll turn the speed wheel and check the reel speed against the reference."
+  ],
+  [
+   "spec_glow",
+   7.45,
+   12.4,
+   "Each colour has its own key. I’ll compare all three light levels."
+  ],
+  [
+   "spec_vista",
+   13.95,
+   19.2,
+   "I’ll slide each frame into place and check how bright it gets."
+  ],
+  [
+   "spec_gust",
+   20.75,
+   25.95,
+   "I’ll open the air gate one mark at a time and watch the cups."
+  ],
+  [
+   "spec_level",
+   27.5,
+   32.9,
+   "I’ll tilt the cradle to a stop. Does the needle show the same angle?"
+  ],
+  [
+   "spec_pen",
+   34.45,
+   39.75,
+   "I’ll move the bellows to each mark and measure how far the pen travels."
+  ],
+  [
+   "spec_iris",
+   41.3,
+   46.8,
+   "I’ll turn the lens ring to each stop. How much light gets through?"
+  ],
+  [
+   "spec_halo",
+   48.35,
+   53.5,
+   "I’ll turn the wheel and see where the sample actually stops."
+  ],
+  [
+   "spec_sun",
+   55.05,
+   60.3,
+   "I’ll pull the tab to change the wing angle and compare the current."
+  ],
+  [
+   "spec_whorl",
+   61.85,
+   67.2,
+   "I’ll turn the pearl ring to each moon and count the arcs that light up."
+  ],
+  [
+   "spec_reef",
+   68.75,
+   74.05,
+   "I’ll press one spire at a time. How many lights answer each one?"
+  ],
+  [
+   "spec_atlas",
+   75.6,
+   80.9,
+   "I’ll drag the star to each gate and count how many stars come back."
+  ],
+  [
+   "spec_beacon",
+   82.45,
+   87.9,
+   "I’ll drag that glint to each horizon. Let’s see who answers."
+  ]
+ ],
+ "contractBench": [
+  [
+   "spec_drive",
+   0.45,
+   5.7,
+   "I’ll turn the brass slot until the white line meets the green mark."
+  ],
+  [
+   "spec_ribbon",
+   7.25,
+   12.45,
+   "I’ll slide each clamp until the stripe lines up with both contacts."
+  ],
+  [
+   "spec_clean",
+   14,
+   19.2,
+   "I’ll sweep each strip all the way from one end to the other."
+  ],
+  [
+   "spec_bridge",
+   20.75,
+   26.15,
+   "I’ll touch the bond points in order. One slip and the path breaks."
+  ],
+  [
+   "spec_orbit",
+   27.7,
+   33.85,
+   "I’ll line up the white and amber marks. Each ring pulls the next one in reverse."
+  ],
+  [
+   "spec_weave",
+   35.4,
+   40.8,
+   "The log shows the path. I’ll touch the pearls in that order."
+  ],
+  [
+   "spec_chorus",
+   42.35,
+   48.9,
+   "I’ll match the blue bars to the amber lines. Each pearl also raises the bar to its right."
+  ],
+  [
+   "spec_release",
+   50.45,
+   55.95,
+   "A quarter turn counterclockwise on each keeper should free the cover."
+  ],
+  [
+   "spec_uncover",
+   57.5,
+   62.05,
+   "The keepers are free. I’ll drag the centre grip up."
+  ],
+  [
+   "spec_modules",
+   63.6,
+   69.4,
+   "I’ll select a module to scan it. A normal result clears that whole path."
+  ],
+  [
+   "spec_compare",
+   70.95,
+   76.75,
+   "I’ll compare the readings, mark the suspects in the log and record my diagnosis."
+  ],
+  [
+   "spec_lift",
+   78.3,
+   83,
+   "I’ll pull a marked catch down to lift the card."
+  ]
+ ],
+ "contractRead": [
+  [
+   "spec_reader",
+   0.45,
+   5.65,
+   "I’ll turn the band dial until the bright line meets the center slit."
+  ],
+  [
+   "spec_read",
+   7.2,
+   12.45,
+   "I’ve got a reading. I’ll check it against the range and return to the board."
+  ],
+  [
+   "spec_seat",
+   14,
+   18.3,
+   "I’ll press Fit to return this card to its slot."
+  ],
+  [
+   "spec_set",
+   19.85,
+   24.55,
+   "I’ll press Set to check the adjustment before I put the card back."
+  ],
+  [
+   "spec_done",
+   26.1,
+   30.9,
+   "All three checks passed. I’ll go back to contracts to finish the job."
+  ],
+  [
+   "spec_more",
+   32.45,
+   37.75,
+   "One reading can miss the problem. I’ll try a different setting."
+  ],
+  [
+   "spec_off",
+   39.3,
+   43.95,
+   "I’ll use the orange switch to isolate the instrument and turn it over."
+  ],
+  [
+   "spec_lower",
+   45.5,
+   49.75,
+   "I’ll drag the cover grip down onto the bay."
+  ],
+  [
+   "spec_secure",
+   51.3,
+   55.55,
+   "I’ll turn each loose keeper clockwise to secure the cover."
+  ],
+  [
+   "spec_on",
+   57.1,
+   61.3,
+   "I’ll switch the instrument on again for a live test."
+  ],
+  [
+   "spec_review",
+   62.85,
+   67.85,
+   "That combination doesn’t fit. Which paths do the readings rule out?"
+  ]
+ ],
+ "pickupDesk": [
+  [
+   "tester_delivery",
+   0.7,
+   5.7,
+   "I've already ordered the tester. I'll pick it up from Kit at drop-off."
+  ],
+  [
+   "fetch",
+   7.4,
+   12.55,
+   "Who's first for pickup? I'll get their device from the shelf."
+  ],
+  [
+   "swap",
+   14.3,
+   19.6,
+   "This one's for someone else. I'll switch devices at the shelf."
+  ],
+  [
+   "early",
+   21.5,
+   27.7,
+   "They're coming later. I'll keep this one safe on the shelf until then."
+  ]
+ ]
+}

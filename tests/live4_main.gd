@@ -1,0 +1,76 @@
+extends "res://tests/build2.gd"
+## Main scene integration, through the title, Practice, a known device,
+## measurements, comparison, controller movement, and return to repair.
+## No fixture save is modified or removed, including a prior team's save.
+const Live=preload("res://tests/live4_driver.gd")
+const Book=preload("res://bench/casebook.gd")
+
+func shot(stem:String):
+	if not capture or errors:return
+	await frames(2)
+	await RenderingServer.frame_post_draw
+	var filename:="res://build/four/live/main_"+str(DisplayServer.window_get_size().x)+"_"+stem+".png"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(filename.get_base_dir()))
+	expect(root.get_texture().get_image().save_png(filename)==OK,"capture "+stem)
+
+func run():
+	game=Scene.instantiate()
+	root.add_child(game)
+	await frames(8)
+	expect(game.fixture and game.shop.save_path==SAVE,"isolated fixture")
+	if errors:return
+	await button("Practice")
+	expect(game.mode=="practice","Practice opened")
+	await button("Choose a fault")
+	await button(Book.title("pad",0))
+	await button("Begin practice")
+	await frames(6)
+	expect(game.mode=="bench" and game.practice.active,"practice bench active")
+	if errors:return
+	await shot("tab")
+	await key(KEY_G)
+	await Live.settle(self)
+	expect(game.dock.instruments.linking(),"connect is live")
+	await shot("connect")
+	var tip:=Live.point(self,"lead")
+	await Live.path(self,[tip,tip-Vector2.RIGHT*Live.span(self,"lead").x*1.296])
+	await shot("tests")
+	expect(game.bench.tester_connected and game.dock.instruments.now()=="list","plug connected")
+	await Live.press(self,"supply")
+	await Live.press(self,"feed")
+	await Live.path(self,[Live.point(self,"red"),Live.point(self,"output")])
+	await Live.path(self,[Live.point(self,"black"),Live.point(self,"common")])
+	expect(not game.dock.available("record"),"OUT alone cannot prove the source")
+	await Live.path(self,[Live.point(self,"red"),Live.point(self,"input")])
+	expect(game.dock.available("record"),"meter settled in reverse order")
+	await shot("supply")
+	await Live.press(self,"record")
+	await Live.press(self,"response")
+	var stick:=Live.point(self,"right")
+	mouse(stick,true)
+	for i in 15:
+		motion(stick+Vector2.from_angle(i*.279)*Live.span(self,"right").x*.422,MOUSE_BUTTON_MASK_LEFT)
+		await frames(1)
+	await shot("turn")
+	mouse(stick,false)
+	await Live.measure(self,"response")
+	expect(game.dock.available("record"),"pad settled")
+	await Live.press(self,"record")
+	await Live.press(self,"visual")
+	await Live.measure(self,"visual")
+	await shot("cutaway")
+	await Live.press(self,"record")
+	await Live.press(self,"report")
+	await Live.press(self,"fault0")
+	await shot("report")
+	expect(game.dock.available("submit"),"evidence sufficient")
+	await Live.press(self,"submit")
+	if game.mode=="lesson":await button("Back to the repair")
+	await frames()
+	expect(game.mode=="bench" and not game.bench.dock_open and game.bench.r.stage=="loosen","back to repair")
+	expect(game.bench.device.visible and not game.bench.has_node("LiveTest"),"original assembly restored")
+	await shot("back")
+	await preload("res://tests/mixer_exit4.gd").finish_scene(game)
+	await frames(3)
+	print("PASS live main ",count," failures ",errors)
+	quit()

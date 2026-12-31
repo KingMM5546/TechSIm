@@ -1,0 +1,70 @@
+<details class="instrument" id="scope">
+ <summary id="scopeSummary">
+  <svg viewBox="0 0 32 22" width="32" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+   <path d="M1 15h6V4h7v11h6V9h5v6h6"/>
+  </svg>
+  <span>Oscilloscope</span>
+  <span class="meta">Optional study</span>
+ </summary>
+ <div class="scope-layout">
+  <section class="scope-screen" aria-label="Captured traces">
+   <div class="scope-heading">
+    <span class="meta" id="scopeModel"></span>
+    <span id="scopePeriod"></span>
+   </div>
+   <div id="scopePlot" role="img" aria-label="Voltage against time. The cursor below reads both traces." aria-describedby="scopeValues"></div>
+   <div class="scope-ruler">
+    <input type="range" id="scopeCursor" min="0" max="1024" step="1" value="276" aria-label="Sample time" aria-describedby="scopeValues">
+   </div>
+   <div class="scope-legend">
+    <span>Solid · intake</span>
+    <span id="scopeRefLegend">Dashed · healthy</span>
+    <span id="scopeRange"></span>
+   </div>
+   <div id="scopeValues">
+    <div><span class="scope-key">Time</span><strong id="scopeTime"></strong><span id="scopeDelta"></span></div>
+    <div class="scope-a"><span class="scope-key" id="scopeNameA"></span><strong id="scopeValueA"></strong><span id="scopeBaseA"></span></div>
+    <div class="scope-b"><span class="scope-key" id="scopeNameB"></span><strong id="scopeValueB"></strong><span id="scopeBaseB"></span></div>
+   </div>
+  </section>
+  <div class="scope-settings" role="group" aria-label="Oscilloscope controls">
+   <div class="scope-controls">
+    <label><span><i aria-hidden="true"></i>Channel A</span><select id="scopeA"></select></label>
+    <label><span><i aria-hidden="true"></i>Channel B</span><select id="scopeB"></select></label>
+    <label>Time / div<select id="scopeTimebase"></select></label>
+    <label>Volts / div<select id="scopeGain"></select></label>
+    <button id="scopeReference" aria-pressed="true">Reference</button>
+    <button id="scopeAC" aria-pressed="false" title="Switch between DC and AC coupling">DC coupled</button>
+    <button id="scopePin" aria-pressed="false">Pin cursor</button>
+    <button id="scopeReset">Reset scope</button>
+   </div>
+   <label id="scopePanGroup" for="scopePan" hidden>
+    <span>Window start <b id="scopeStart"></b></span>
+    <input type="range" min="0" max="0" step="1" value="0" id="scopePan" aria-label="Move the time window">
+   </label>
+   <p id="scopeCoupling"></p>
+   <div class="scope-jump">
+    <div class="meta">Return &nbsp; / &nbsp; Jump to time</div>
+    <div id="scopeEvents" role="group" aria-label="Jump to a normalized event time"></div>
+   </div>
+  </div>
+ </div>
+ <section class="scope-tips" aria-label="Reading the oscilloscope">
+  <div>
+   <h3>Read the return</h3>
+   <p>A healthy frame has a tall sync pulse followed by three smaller events. Choose <b>Return</b> and tap a slot to sample its expected time. The tester turns different actions into comparable pulses. A missing pulse leaves its slot quiet.</p>
+  </div>
+  <div>
+   <h3>Follow the feed</h3>
+   <p>Compare neighboring points in order from Source through J1, P1 and L1. C1 feeds the logic. Try AC coupling to subtract each trace’s average and expose small changes. Widen Volts / div if part of a line leaves the grid.</p>
+  </div>
+  <div>
+   <h3>Measure a change</h3>
+   <p>Drag on the grid or use the slider and arrow keys. Pin one sample, then move to another. Δt gives the time between them. ΔA and ΔB show how far each voltage moved. Zoom with Time / div. Move Window start to scroll along the frame.</p>
+  </div>
+ </section>
+ <div class="scope-foot">
+  <span>Simulated captures repeat every frame. Only the five live device tests count toward a diagnosis.</span>
+  <button id="scopeBack" class="link">Return to the meter ↑</button>
+ </div>
+</details>

@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file: data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>TechSim • Pine Street Field Manual</title>
+<style>~css~</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to the manual</a>
+<header><div class="wrapper">
+<div class="brand"><span aria-hidden="true">~icon~</span>TechSim</div>
+<nav aria-label="Field manual">
+<button data-page="casebook" aria-current="page">Casebook</button>
+<button data-page="guide">First day</button>
+<button data-page="testers">Tests</button>
+<button data-page="workshop">Workshop</button>
+<button data-page="specialists">Specialists</button>
+</nav>
+<div class="folio"><span>Pine Street</span>Field manual &nbsp; / &nbsp; 04</div>
+</div></header>
+<noscript>Open this file in a browser with JavaScript enabled to compare the simulated devices.</noscript>
+<main class="wrapper" id="main" tabindex="-1">
+<article id="casebook" aria-label="Casebook">
+ <div class="intro pair">
+  <div class="identity">
+   <div id="serial" class="meta"></div>
+   <h1 tabindex="-1" id="device"></h1>
+   <blockquote id="customer"></blockquote>
+  </div>
+  <button class="browse" id="browse" aria-haspopup="dialog">
+   <span id="type"></span>
+   <span class="lookup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16L22 22"/></svg>Find a case</span>
+  </button>
+ </div>
+ <section class="bench split" aria-label="Compare a reading with a healthy sample">
+  <div class="plate" id="hero"></div>
+  <div class="meter">
+   <div class="probes" id="tabs" role="group" aria-label="Read a test"></div>
+   <div class="pair readouts" id="readings"></div>
+   <div class="drawing" id="drawing" aria-hidden="true"></div>
+   <div class="band" id="band"></div>
+   <div class="annotation" id="annotation"></div>
+  </div>
+ </section>
+ <section class="caseactions pair" aria-label="Case controls">
+  <div class="switcher grouped">
+   <button id="prev" title="Previous case" aria-label="Previous case" class="arrow">←</button>
+   <div><b class="meta" id="position"></b><div id="pips" aria-hidden="true"></div></div>
+   <button id="next" title="Next case" aria-label="Next case" class="arrow">→</button>
+  </div>
+  <div id="evidence"></div>
+  <div class="grouped actions">
+   <button class="soft" id="attempt" aria-expanded="false" aria-controls="exercise">Try a diagnosis</button>
+   <button class="gold" id="reveal" aria-expanded="false" aria-controls="solution">Reveal answer &nbsp; →</button>
+  </div>
+ </section>
+ <section id="exercise" class="exercise sheet" hidden aria-label="Choose one diagnosis">
+  <h2 tabindex="-1" id="qhead">What explains the readings?</h2>
+  <p id="qnote"></p>
+  <div class="guesses" id="guesses"></div>
+  <p class="callout" id="verdict" hidden role="status"></p>
+  <button id="review" class="dark">Return to the meter ↑</button>
+ </section>
+ <section id="solution" hidden aria-label="Solution and lesson"></section>
+ ~scope~
+ <div class="pair endcase">
+  <p>Practice ticket from the game. Readings vary by serial. Illustrations show example assemblies.</p>
+  <button class="link" id="reset">Start this case over</button>
+ </div>
+ <details class="instrument">
+  <summary>Using this manual</summary>
+  <p>Choose a test to see its sample reading beside a healthy one. Compare both the number and the observation to narrow the possible causes. Click a picture to enlarge it, then choose Actual size to inspect details. Two issues can make the same device go silent.</p>
+  <p id="tabCaptions"></p>
+  <p>Open <strong>Oscilloscope</strong> for the current ticket’s intake capture. Use A and B to follow two signals, then return to the five tests to make your case.</p>
+  <p><strong>Try a diagnosis</strong> checks your reasoning using the game’s Engineering rule. <strong>Reveal answer</strong> opens the lesson at any point. <strong>Find a case</strong> searches all 160 examples. Use the fault filter to study a specific topic.</p>
+  <p>This offline workbook is separate from your game. Nothing here changes your money, scores or repairs. Reloading the page clears the practice session.</p>
+ </details>
+ <details class="instrument" id="hardware"><summary id="hardwareTitle">Parts and screws</summary><div id="partList"></div></details>
+</article>
+<article id="guide" class="chapter" hidden>
+ <div class="chapter-intro split">
+  <div>
+   <div class="meta">First day &nbsp; / &nbsp; Pine Street</div>
+   <h1 tabindex="-1">Open the garage</h1>
+   <p class="lead">You’ve got $12, hand tools, an input dock and five shelf bays. Rosa will be here on Sunday to collect $180.</p>
+   <p>For a dry run, select <strong>Play → Practice</strong>. Rotate one of the 20 models. Choose a fault to rehearse, or start a blind case. The lab supplies the equipment and keeps your career separate. After verification, use <kbd>Esc</kbd> to leave the bench and review your results.</p>
+   <p><strong>Cozy</strong> gives you time and more guidance. <strong>Engineering</strong> has working hours, manual placement and a higher cost for mistakes. Even in Engineering, Maya’s first job can walk you through the bench.</p>
+   <button class="dark" data-sample="0">Study Maya’s controller →</button>
+  </div>
+  <div data-art="key"></div>
+ </div>
+ <h2>Follow one ticket</h2>
+ <ol class="flow">
+  <li><h3>Start the day</h3><p>Walk with <kbd>WASD</kbd>, look with the mouse and press <kbd>E</kbd> at the wall switch beside the couch. Open <kbd>Tab</kbd> → Pin a destination to mark a stop on the map.</p></li>
+  <li><h3>Take a drop-off</h3><p>Meet the customer at the counter. Check the symptom and deadline. Store the tray on the shelf, select the numbered device and take it to the workbench. Two devices from one person use separate bays.</p></li>
+  <li><h3>Reproduce the fault</h3><p>Press <kbd>G</kbd>, connect the tester to the device and choose a test. Use the controls on the model and record your result. In Engineering, reproduce the problem or demonstrate an electrical failure. Find a second reading that rules out other explanations. Use <kbd>J</kbd> for the ticket and your evidence. Choose the Response row in Measurements to compare your device’s actual returns before and after repair. In My notes, mark your own theories and write a reminder for this ticket.</p></li>
+  <li><h3>Open the housing</h3><p>Disconnect the fixture when prompted. Select the driver with <kbd>1</kbd>. Hold the left button over each screw and circle counterclockwise. Use <kbd>2</kbd> for the nylon pick. Hold it against the outer seam. Trace the whole rim in either direction. Keep the tip on the edge through the turns. If you lift it, resume at either gold end.</p></li>
+  <li><h3>Repair and refit</h3><p>Press <kbd>H</kbd> to toggle target guidance. Once the cover is off, <kbd>V</kbd> opens Parts. The tray holds only the parts you lift. For cleaning, keep the swab pressed as you wipe the residue. Release on the part. Return loose parts before closing the cover. Match screw length and thread, then turn clockwise. Equal profiles can swap places.</p></li>
+  <li><h3>Verify the result</h3><p>Reconnect in Tests. Check response and repeat the failed measurements. Engineering also requires load. Follow the list in Tests. If the device still fails, isolate it, leave Tests and use <kbd>U</kbd> to reopen.</p></li>
+  <li><h3>Hand it back</h3><p>Store the tested device and notify its owner. When the bell rings, check which ticket is due, retrieve that bay and return it at pickup. Payment and experience arrive at handoff. A qualifying bench bonus is already yours when you notify the owner.</p></li>
+  <li><h3>Lower the door</h3><p>Meet every drop-off and wait for approaching pickups. The counter lets you skip a wait. Use the same wall switch to close. Return waiting repairs or arrange tomorrow’s pickup when offered.</p></li>
+ </ol>
+ <details class="instrument">
+  <summary>Find your way around the planner</summary>
+  <p>Press <kbd>Tab</kbd> in the garage. <strong>Tickets</strong> shows the five bays and the next arrival. <strong>Home bill</strong> tracks Sunday’s payment. <strong>Repairs</strong> opens your service history.</p>
+  <p><strong>Field notes</strong> lists 46 fault lessons and marks the cases you’ve studied. Open <strong>Letters</strong> to revisit cards from your neighbors.</p>
+ </details>
+ <details class="instrument">
+  <summary>Listen to your character at the bench</summary>
+  <p>Press <kbd>F3</kbd> to hear or read a hint about the step in front of you. Listen for the reasoning behind each test. The guide leaves the diagnosis to you. An arriving neighbor gets the floor when they speak.</p>
+  <p>Open <strong>Options → Guidance</strong> to choose first-time tips, speech, captions or click and keyboard assist. <strong>Options → Sound</strong> adjusts player voice and customer dialogue separately. At the bench, <kbd>H</kbd> toggles the target guide. With assist on, choose the tool and press <kbd>Enter</kbd> for the indicated step. Turn the guide on if you need a target.</p>
+ </details>
+ <div class="split two">
+  <div>
+   <div class="meta">At the bench &nbsp; / &nbsp; Defaults</div>
+   <h2>Tool drawer</h2>
+   <dl class="keys">
+    <div><dt><kbd>1</kbd></dt><dd>Driver. With the electric model equipped, click once.</dd></div>
+    <div><dt><kbd>2</kbd> <kbd>3</kbd></dt><dd>Nylon pick and tweezers. With assist, click along the seam or press Enter in steps.</dd></div>
+    <div><dt><kbd>4</kbd></dt><dd>Use the probes in Parts. Open <kbd>J</kbd> → Measurements → Probe log to compare the first and latest readings. Use Tests for final verification.</dd></div>
+    <div><dt><kbd>Space</kbd></dt><dd>Empty hand. Lift or replace parts.</dd></div>
+    <div><dt><kbd>I</kbd></dt><dd>Inspect a component in Parts. Drag to rotate it, right-drag to pan or move the low light over the surface. Select Ω or diode and drag between contacts A and B.</dd></div>
+    <div><dt><kbd>B</kbd> <kbd>V</kbd></dt><dd>Supply caddy and Parts. Use V again when everything is secure.</dd></div>
+    <div><dt><kbd>Q</kbd> <kbd>D</kbd></dt><dd>Tool drawers.</dd></div>
+    <div><dt><kbd>A</kbd> <kbd>L</kbd></dt><dd>Arrange the bench and toggle the lamp.</dd></div>
+   </dl>
+  </div>
+  <div>
+   <div class="meta">Camera &nbsp; / &nbsp; Defaults</div>
+   <h2>Look closer</h2>
+   <dl class="keys">
+    <div><dt>Right drag</dt><dd>Pan across the device.</dd></div>
+    <div><dt>Left drag</dt><dd>Orbit from an empty part of the bench.</dd></div>
+    <div><dt>Wheel</dt><dd>Zoom toward the pointer.</dd></div>
+    <div><dt><kbd>X</kbd> <kbd>T</kbd></dt><dd>Focus the device or see the whole table.</dd></div>
+    <div><dt><kbd>C</kbd> <kbd>R</kbd></dt><dd>Microscope and reset view.</dd></div>
+    <div><dt><kbd>F8</kbd></dt><dd>Finish your action and close Tests first. In the garage or at the bench, open the camera. Use <kbd>G</kbd> for a grid and <kbd>Space</kbd> to take a 2560 × 1440 photo. In the garage, the left and right arrows change the light. Open Album to hang a favorite by the couch.</dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd>Step back or open the pause menu.</dd></div>
+   </dl>
+   <p class="subtle">If you remap a key, follow the prompts in your game.</p>
+  </div>
+ </div>
+</article>
+<article id="testers" class="chapter" hidden>
+ <div class="meta">Bench tools &nbsp; / &nbsp; Five comparisons</div>
+ <h1 tabindex="-1">Choose a test</h1>
+ <p class="lead measure">What would you expect to see if the device were working? Each live test answers a different question.</p>
+ <div class="bars" role="group" aria-label="Instrument lessons" id="lessons"></div>
+ <section class="split chapter-intro" id="lessonBody" aria-live="polite"></section>
+ <details class="instrument">
+  <summary>Operating the live fixture</summary>
+  <p>Use the mouse wheel to zoom and right-drag to pan. The small readout shows what the device sent back. Look for the same change on the model itself. Try a second position or direction before you record a reading.</p>
+  <p>On a controller, move each stick around its full travel and press it at center. On the keyboard, press the switches to see them light and release. In typing mode, the device receives your letter keys. Press <kbd>Esc</kbd> to stop typing. On a laptop use the test keys on the device or <kbd>F5</kbd> and <kbd>F6</kbd> for individual banks, <kbd>F7</kbd> for paired memory and <kbd>F8</kbd> for cooling.</p>
+  <p>Before changing from a powered test to continuity, isolate the fixture. For a load check, read this model’s target in watts and adjust the dial. These fixtures simulate fictional products. Their values and test points are specific to the game.</p>
+ </details>
+ <section id="fixtureLesson" aria-labelledby="fixtureTitle">
+  <div class="rule"></div>
+  <div class="meta">Under the lens &nbsp; / &nbsp; Parts</div>
+  <h2 tabindex="-1" id="fixtureTitle">Compare the hardware</h2>
+  <p class="measure">Look for a gap, a change in the surface or a broken edge. Enlarge either view for a closer look. At the bench, confirm what you see with the probes.</p>
+  <div class="bars" role="group" aria-label="Paired close-ups" id="fixtureTabs"></div>
+  <div id="fixturePair"></div>
+  <button id="backToTicket" class="link" hidden>Return to the open answer ↑</button>
+  <details class="instrument" id="otherHardware">
+   <summary>Compare other connector and board designs</summary>
+   <p>These earlier studies show different assemblies. Look for the same clues on a connector, a card edge and a printed circuit.</p>
+   <div class="split">
+    <figure><div data-study="harness"></div><figcaption>Look inside the open socket. Each wire has its own contact. What would the meter show with the plug this far out?</figcaption></figure>
+    <figure><div data-study="contacts"></div><figcaption>Compare the center of this card edge with the outer fingers. Several adjacent contacts have lost their shine.</figcaption></figure>
+    <figure><div data-study="path"></div><figcaption>The gap across this copper trace is barely visible. An open trace and a broken link can both read OL.</figcaption></figure>
+    <figure><div data-study="card"></div><figcaption>Find the fastener and the row of connector pins. A daughterboard can carry its own components while drawing power from a larger board.</figcaption></figure>
+   </div>
+  </details>
+ </section>
+ <section id="scopeLesson">
+  <div class="rule"></div>
+  <div class="meta">Optional instrument &nbsp; / &nbsp; Oscilloscope</div>
+  <h2>What changed during the pulse?</h2>
+  <div class="split inform">
+   <div>
+    <h3>At the bench</h3>
+    <p>In <kbd>G</kbd> → Tests, connect the tester and choose <strong>Oscilloscope</strong>. Select A, then Return. Try a 1.5 V rising trigger with DC coupling. A crossing steadies the picture. If the scope waits, choose Free run to inspect the line.</p>
+    <p>Choose Reference to overlay a working unit. Freeze the image and move the two cursors to matching rising edges. Their time difference gives the period. Return to Tests to record your official readings.</p>
+   </div>
+   <div>
+    <h3>In this workbook</h3>
+    <p>The tester converts three actions into a sequence of voltage pulses. Each model has its own timing. A frame contains 1,024 samples. Read the tall sync marker first, then follow the three numbered slots.</p>
+    <p>The scope below opens a frozen capture from your current ticket. Inspect a small change with Time / div and compare two moments with Pin cursor.</p>
+    <button class="dark" id="openScope">Open this ticket’s scope →</button>
+   </div>
+  </div>
+ </section>
+ <div class="rule"></div>
+ <section class="split chapter-intro">
+  <div>
+   <div class="meta">Advanced practice &nbsp; / &nbsp; L1</div>
+   <h2>Two joints, one link</h2>
+   <p>Open <strong>Upgrades → Microsoldering practice</strong> in the garage. The free practice board gives you two pads with different heat response. Its scale uses fictional game units.</p>
+   <p>A soldered L1 on an Engineering ticket uses this station. A white clip-in link takes tweezers and a spare. The game remembers pad wear and completed joint work. Excess heat can still affect your score after a successful correction.</p>
+   <details class="instrument"><summary>Practice sequence</summary>
+    <ol>
+     <li>Turn on the mat, strap and clamp. Select Wick and hold each pad until the indicator enters the flow band. Release before it passes out of the band.</li>
+     <li>With Tweezers, drag the freed link to the tray. Drag the new link back onto the board.</li>
+     <li>Select Flux and touch each bare pad. With Solder, hold each pad and release in the flow band. Watch the gauge on each side.</li>
+     <li>Use Check on A and B. Clear a poor joint with Wick and reapply Flux before trying again. A passing link still needs a full device test after reassembly.</li>
+    </ol>
+    <p>With assist on, tap a pad once to heat and again in the green band to stop. To transfer a link, tap its body and then the tray. Tap the tray and the empty footprint to seat the spare.</p>
+    <p>At this station, <kbd>G</kbd>, <kbd>S</kbd> and <kbd>C</kbd> switch the mat, strap and clamp. Select tools with <kbd>1</kbd>–<kbd>5</kbd> and use <kbd>A</kbd> or <kbd>B</kbd> on a pad. The left and right arrows adjust heat rate. With tweezers selected, press <kbd>Space</kbd> to pick up the link and press again to set it down. Press <kbd>T</kbd> for tips.</p>
+   </details>
+  </div>
+  <div data-art="fixtures/l1"></div>
+ </section>
+</article>
+<article id="workshop" class="chapter" hidden>
+ <section class="split chapter-intro">
+  <div>
+   <div class="meta">Pine Street &nbsp; / &nbsp; Sunday evening</div>
+   <h1 tabindex="-1">Keep the keys</h1>
+   <p class="lead">Rosa collects $165 for the house and garage, plus $15 for power. Talk to her while the garage is open on Sunday.</p>
+   <p>Use <strong>Tab → Home bill</strong> to check the balance. If you’re short, stay open and work through your pickups. Confirming the return of your keys ends the run.</p>
+   <p>In Engineering the clock starts at 9 AM. Same-day repairs become late at 5 PM. Check each ticket’s due day before choosing your next job.</p>
+  </div>
+  <div data-art="dusk"></div>
+ </section>
+ <section class="split chapter-intro">
+  <div data-art="kit"></div>
+  <div>
+   <div class="meta">Supply phone &nbsp; / &nbsp; Kit</div>
+   <h2>Order the right equipment</h2>
+   <p>Check the model’s tester in the casebook. Call Kit at the supply phone and collect the parcel when it arrives. You can borrow a tester for one repair for a $6 deduction at payment.</p>
+   <div class="prices" id="gear"></div>
+   <p>Short on parts? Take the diagnosed device to the phone. When Kit offers a rush order, review today’s trip fee. If a tab is available, the charge comes out of the next repair you hand back. You can have one interest-free tab at a time.</p>
+   <p>Buying the electric screwdriver puts it in a delivery. Collect it and equip it to switch from manual turns to a click.</p>
+  </div>
+ </section>
+ <section class="feature">
+  <div class="meta">Workshop &nbsp; / &nbsp; On the books</div>
+  <h2>When does a job pay?</h2>
+  <p>Maya’s opening ticket pays at pickup. For later tickets, finish on time and earn at least 95% by hand to qualify for a bench bonus when you store and notify. It appears in service income immediately. At pickup the slip shows which amount you already received.</p>
+  <p>Record up to three different intake tests for $2. A correct first diagnosis in two tests earns another $1 on an unguided Engineering job. One continuous pass with the pick earns $2. A double fault earns $2. Measure a bad point with the meter, repair it and confirm the same installed point is back in range for $1. For another $2, record the fault in the response test before opening the device, then record a clean response after repair. One ticket can earn up to $9 in Cozy or $10 in Engineering.</p>
+  <p>Open <strong>Achievements</strong> on the title or pause menu to see 50 goals. Your collection stays on this computer even if you replace the current run. Only career work earns achievements.</p>
+ </section>
+ <section class="feature">
+  <div class="meta">Workshop &nbsp; / &nbsp; Seven levels</div>
+  <h2>What can I automate?</h2>
+  <p>At 45 reputation or higher, a returning neighbor gives 1 extra XP for on-time work graded 95% or better. Late work costs 5 reputation. An on-time repair at 95% or better restores up to 2 points. Perfect work still earns its 25% tip when late.</p>
+  <p>Each neighborhood repair you hand back earns at least 3 XP. Quality, two faults and Engineering can earn more. Reach the level, save the installation cost, then use Upgrades opposite your bench.</p>
+  <div class="ladder" id="ranks"></div>
+  <p>A manual score of 95% or more trains that procedure. Diagnose and isolate the next matching job at the workbench. Carry it to Upgrades and choose <strong>Run workshop equipment</strong>. You can work on another device while the station runs. Finish by testing the result yourself.</p>
+ </section>
+ <section id="commissions">
+   <div class="meta">Upgrades &nbsp; / &nbsp; Custom PCs</div>
+   <h2>Build to a brief</h2>
+   <p class="lead">Three neighbors need original desktops. Each pays a one-time design fee and covers parts within a separate budget.</p>
+   <div class="split inform">
+    <div><h3>Unlock the design desk</h3><p>Reach level 5, install the Precision station or better, and own Kit’s thermal probe. Finish at least one profitable week after rent.</p></div>
+    <div><h3>Compare revisions</h3><p>Set the microphone at 1 m and run the full 15 simulated minutes for speed. Pin a revision before changing parts. Run all three tests on the finished assembly.</p></div>
+    <div><h3>Work in Service</h3><p>Lift a part on the model and choose its replacement while the seat is empty. Remove the cooler before the CPU. Clear the memory and supply too before lifting the board. Change the enclosure with all five parts out. Refit the board first and the CPU before the cooler.</p></div>
+    <div><h3>Read the CPU under load</h3><p>Choose Heat on the test bench. Lift the cooler and drag the probe tip to the processor. Refit the cooler over the sensor. The ring marks the contact while the case is closed. Use <kbd>1</kbd>–<kbd>6</kbd> to select components and <kbd>Enter</kbd> to use a focused action.</p></div>
+   </div>
+   <div id="briefs" class="briefs"></div>
+   <details class="instrument" id="studioKeys">
+    <summary>Studio controls and saved drafts</summary>
+    <p>Click a visible component or its number in Service. To refit it, click the part in its well. On a keyboard, <kbd>Shift</kbd> with a component number focuses its part choice. Use <kbd>Tab</kbd> to move between controls and <kbd>Home</kbd> to reset the camera.</p>
+    <p>On a controller, use Y for Service, the shoulders to select a category and X to perform the indicated lift or refit. Left and right on the D-pad move between controls. Use A to confirm and B to go back.</p>
+    <p>Leaving with parts out asks for confirmation. The saved design keeps your selected parts, finish and completed readings. It opens assembled on your next visit. A different component starts a fresh set of measurements.</p>
+   </details>
+ </section>
+ <section class="split chapter-intro">
+  <div>
+   <div class="meta">Around the garage</div>
+   <h2>Between repairs</h2>
+   <p>Visit Bean on the couch. Aim at the dog, mug, machine or a plant and press <kbd>E</kbd>. Finish the morning cup before brewing. A fresh pot gives three sips. Plants need watering once a day.</p>
+   <p>Hold the right mouse button on a loose object, use the wheel to turn it, then let go to place it. <kbd>Esc</kbd> cancels the move. The rolling cabinet offers furniture positions and an undo option.</p>
+  </div>
+  <div>
+   <div class="meta">Pine FM &nbsp; / &nbsp; 25 recordings</div>
+   <h2>Pick a record</h2>
+   <p>Open the envelope under the house picture or choose <strong>Tab → Letters</strong>. Neighbors send a card after each of their first three returns. Kit writes when you renovate. Rosa writes after rent day. Pin a favorite to display a portrait beside the house keys.</p>
+   <p>Use <kbd>E</kbd> at the stereo. Choose a channel or All, browse the pages, and select a title. Play, pause, repeat and volume are on the deck. <kbd>M</kbd> mutes the game.</p>
+   <p class="subtle">See the track list below. Playback is in the garage.</p>
+  </div>
+ </section>
+ <section class="albums" id="albums" aria-label="Pine FM track list"></section>
+ <section class="cabinet-notes">
+  <div class="meta">The coffee bar &nbsp; / &nbsp; Vintage collection</div>
+  <h2>Inside the glass cabinet</h2>
+  <p>Slide a glass door open with <kbd>E</kbd>. Aim at an object and press <kbd>E</kbd> again for its field notes. Each study has four setups. Take your time here. Your workshop clock and tickets stay put.</p>
+  <div class="cabinet-cards">
+   <div><div class="meta">1984 computer</div><h3>Tune the picture</h3><p>Drag or scroll the two dials. Watch how a change to the line clock tilts the image while the frame clock controls its roll.</p></div>
+   <div><div class="meta">Pocket console</div><h3>Play Pine Post</h3><p>Press <kbd>Z</kbd> for a pair of test taps. Filter the contact bounce, then use the D-pad or arrows to deliver the chip.</p></div>
+   <div><div class="meta">Vintage board</div><h3>Trace a circuit</h3><p>Drag between pads or use keys 1–5. Compare a conducting span with an open one. Fit a link and check the whole path.</p></div>
+   <div><div class="meta">Cooling unit</div><h3>Run the fan</h3><p>Load the unit and sweep the dust away. Change fan speed to keep both heat and noise within the limits.</p></div>
+  </div>
+ </section>
+</article>
+<article id="specialists" class="chapter" hidden>
+ <div class="meta">Career &nbsp; / &nbsp; Contracts</div>
+ <h1 tabindex="-1">Specialist bench</h1>
+ <p class="lead">Follow a signal from a working control to the modules that carry it.</p>
+ <div id="contractTabs" class="bars" role="group" aria-label="Contract chapters"></div>
+ <div id="contractPage"></div>
+ <section class="servicePrimer">
+  <div class="rule"></div>
+  <div class="meta">At the store &nbsp; / &nbsp; One case at a time</div>
+  <h2>From delivery to dispatch</h2>
+  <ol class="flow">
+   <li><h3>Receive a case</h3><p>Press <kbd>F4</kbd> in the garage to open Career. Use Locations to travel and Contracts to choose a job. Put any device you’re carrying on its shelf first. Open for business before taking a delivery.</p></li>
+   <li><h3>Find a weak output</h3><p>Move the control on the instrument to a marked setting. Compare the result with REF. Try every setting if you can. A normal result clears every module on that path. One low reading can have several explanations.</p></li>
+   <li><h3>Isolate and scan</h3><p>Use the orange switch on the right. Turn every cover keeper a quarter turn counterclockwise. Pull the middle grip up. Select an installed module and align its reader. Compare the reading with that module’s own reference and tolerance.</p></li>
+   <li><h3>Sign the diagnosis</h3><p>If several fault sets still fit the log, scan a module that separates them. Cozy suggests one. Once the evidence points to a single fault set, mark the suspect rows and choose <strong>Record diagnosis</strong>. Need another live reading? Fit any loose part, lower the cover, tighten the keepers clockwise and switch on. Earlier observations stay in the log.</p></li>
+   <li><h3>Calibrate each card</h3><p>Pull one marked catch down to turn the module over in its well. Make the adjustment shown on the card. Press SET to check, then FIT to return it. You can inspect a card before signing. Return it to its bay to scan or sign.</p></li>
+   <li><h3>Verify all three settings</h3><p>Refit the cover and secure each keeper. Switch on and check every setting. Disconnecting restarts these final checks. Choose <strong>Return to contracts</strong> or press <kbd>Esc</kbd> to collect your fee.</p></li>
+  </ol>
+  <details class="instrument">
+   <summary>Controls and keyboard access</summary>
+   <p>Drag the controls on the instrument. Right-drag to pan, use the wheel to zoom and press <kbd>R</kbd> to reset the view. Use <kbd>Tab</kbd> or <kbd>Shift</kbd> + <kbd>Tab</kbd> to select a control, the arrows to adjust it and <kbd>Enter</kbd> to confirm.</p>
+   <p><kbd>H</kbd> toggles the guide. It highlights targets and, in Cozy, can reveal the suspects once the evidence is conclusive. Leave it off to solve the case yourself. <kbd>J</kbd> folds the log. <kbd>F3</kbd> repeats the current instruction. Press <kbd>F1</kbd> for controls and <kbd>Esc</kbd> to cancel a move or step back.</p>
+  </details>
+  <details class="instrument">
+   <summary>Keeping a job and earning the full fee</summary>
+   <p>Leave the case on your bench to resume later. <strong>Return unfinished</strong> discards that repair and pays nothing. If you accept the same offer again, its quality deductions still apply. Your active case stays with the same shop account across shifts and addresses.</p>
+   <p>A clean first pass pays a 15% bonus in Cozy or 20% in Engineering. One correction brings you back to the standard fee. More corrections reduce it. Each rejected diagnosis counts once. Missing a point on a bond or pearl path counts immediately, even before SET. A card costs at most one correction for calibration, including failed SET checks. The bench shows your fee after a correction. When all three outputs pass, check <strong>On return</strong> to see what you’ll collect.</p>
+   <p>In Career, use Automation to manage shipments separately. The crew can take eligible jobs from reception. Restoring a specialist model by hand counts toward the next chapter. Repeating a model or sending it down the line adds no new model to that count.</p>
+  </details>
+ </section>
+</article>
+</main>
+<footer class="wrapper"><span>TechSim &nbsp; / &nbsp; Neighborhood Repairs &nbsp; • &nbsp; Build 4</span><span>Fictional fixtures for game practice only.</span></footer>
+<dialog id="index" aria-labelledby="indexTitle">
+ <div class="modalhead pair">
+  <div><div class="meta">160 cases &nbsp; / &nbsp; 46 lessons</div><h2 id="indexTitle">Find a case</h2></div>
+  <button class="soft" id="dismiss">Close <span aria-hidden="true">×</span></button>
+ </div>
+ <div class="filters">
+  <label class="search">Search models, symptoms or faults<input type="search" id="query" placeholder="Try ‘mouse’ or ‘no power’" maxlength="100" autocomplete="off" autofocus></label>
+  <label>Device<select id="filterKind"><option value="">All models</option></select></label>
+  <label>Fault type<select id="filterFault"><option value="">All faults</option></select></label>
+  <label>Tester<select id="filterTester"><option value="">All testers</option></select></label>
+ </div>
+ <div class="pair resultcount"><strong id="matchCount" role="status"></strong><button class="link" id="clear">Clear filters</button></div>
+ <div id="matches" class="matches"></div>
+ <div class="pair pagers"><button id="pageBack" class="soft">← Previous</button><span id="pageNo"></span><button id="pageNext" class="soft">Next →</button></div>
+</dialog>
+<dialog id="viewer" aria-labelledby="pictureTitle">
+ <div class="pair viewerbar"><strong id="pictureTitle"></strong><div class="grouped actions"><button class="gold" id="size">Actual size</button><button class="soft" id="closePicture">Close ×</button></div></div>
+ <div class="canvas" tabindex="0" role="region" aria-label="Picture. In actual size, use the scroll bars or arrow keys to pan."><img id="picture" alt=""></div>
+</dialog>
+<div id="announcer" role="status" class="visually-hidden"></div>
+<script type="application/json" id="payload">~data~</script>
+<script>~logic~</script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>TechSim · Workbench review</title>
+<style>
+:root {--ink:#f8f4e4;--sage:#b9ebce;--brass:#f4bc78;--slate:#a5bbb4;--line:#314641;--deep:#0a1515;--pressed:#24493f}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1080px 850px at 20% -20%,#203936,transparent),var(--deep);color:var(--ink);height:100dvh;font:15px/1.35 "Segoe UI",system-ui,sans-serif}
+button, select, input{font:inherit;color:inherit;cursor:pointer}
+button,select{background:transparent;border:1px solid transparent;border-radius:8px;padding:8px 13px;white-space:nowrap;display:inline-flex;justify-content:center;align-items:center;gap:.45em}
+button:is(:hover,:focus-visible),select:hover{border-color:#608779;background:#203630}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+button[aria-pressed=true]{color:var(--sage);background:var(--pressed);border-color:#446456}
+main{width:min(100%,2048px);height:100%;margin:auto;display:grid;grid-template-columns:232px 1fr;grid-template-rows:auto minmax(0,1fr);gap:0 24px;padding:0 26px 20px}
+header{grid-column:1/-1;display:flex;gap:16px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line);margin-bottom:10px}
+#brand{display:flex;align-items:center;gap:11px;font:bold 23px Georgia,serif;letter-spacing:-1px}
+#brand svg{color:var(--sage)}
+.eyebrow,.count,.metric{font:600 12px/1.25 Consolas,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--slate)}
+.eyebrow{padding-left:17px;border-left:1px solid #547169}
+.count{margin-left:auto;font-size:13px}
+.count b{color:var(--sage)}
+main>section,aside{min-width:0;min-height:0}
+aside{display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px}
+.railTitle{display:flex;align-items:center;gap:4px;min-height:54px}
+h1,h2{margin:0;font:500 25px/1.22 Georgia,serif}
+.railTitle h2{font-size:19px;flex:1}
+.railTitle button{font-size:23px;padding:0 9px}
+#items{overflow:auto;scrollbar-width:thin;scrollbar-color:#435f57 transparent;display:flex;flex-direction:column;gap:3px;padding:3px 8px 3px 3px}
+#items button{text-align:left;justify-content:start;padding:6px 8px;font-weight:600;gap:11px;width:100%;flex:none}
+#items img{object-fit:cover;width:60px;height:39px;border-radius:5px;background:#152623}
+#items button[aria-pressed=true]{box-shadow:inset 3px 0 var(--sage)}
+#items small{display:block;font-size:12px;font-weight:400;color:var(--slate)}
+section{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;gap:11px}
+#mobile{display:none}
+.titlebar{display:flex;gap:11px;align-items:center;min-height:54px}
+#title{display:flex;align-items:baseline;gap:12px;flex:1}
+#type{color:var(--slate)}
+.buttons{display:flex;gap:3px;padding:3px;border:1px solid var(--line);background:#0c1b19;border-radius:11px}
+.buttons button{font-size:14px;padding:6px 11px}
+#views{display:flex;flex-wrap:wrap;gap:2px;padding-bottom:2px}
+#views button{padding:5px 10px;font-size:14px;color:#bdd2ca}
+#views button[aria-pressed=true]{color:var(--sage)}
+#views button:first-child{margin-left:0}
+#views .group{width:1px;height:21px;align-self:center;background:var(--line);margin:0 6px}
+#scene{display:flex;align-items:center;justify-content:center;background:#06100f;overflow:hidden;border:1px solid #344d46;border-radius:11px;position:relative;min-height:0}
+#frame{position:relative;max-width:100%;max-height:100%;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;background:#0b1918}
+#frame.wait img, #frame.wait .compare{visibility:hidden}
+#frame.wait:before{content:"Loading view…";position:absolute;inset:45% 0;text-align:center;color:var(--sage)}
+#frame img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform-origin:0 0}
+#frame .layer{inset:0;position:absolute;overflow:hidden}
+#first{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#split{top:0;left:var(--cut);bottom:0;width:2px;background:#fcf5db;box-shadow:0 0 5px #000a;position:absolute;pointer-events:none}
+#handle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 19px/1 system-ui;background:#faf4df;color:#162b27;box-shadow:0 1px 8px #0008;border-radius:50%;width:42px;height:42px;display:grid;place-items:center}
+#scrub{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:none}
+#scrub:focus-visible~#split #handle{outline:4px solid var(--brass)}
+.tag{position:absolute;top:14px;border:1px solid #a4ac9166;border-radius:6px;padding:5px 10px;letter-spacing:.06em;background:#081916e6;color:#ffdbab;text-transform:uppercase;font-size:11px;font-weight:bold;pointer-events:none}
+.tag.left{left:14px}
+.tag.right{right:14px;color:#bbf5d2}
+body[data-mode=latest] #first,body:not([data-mode=compare]) .compare{display:none}
+body[data-mode=first] #first{clip-path:none}
+body[data-mode=first] #latest{visibility:hidden}
+#frame.zoomed{cursor:grab}
+#frame.zoomed:active{cursor:grabbing}
+#frame.zoomed #scrub{display:none}
+#frame.zoomed #split{pointer-events:auto;cursor:ew-resize}
+#frame.zoomed #split:before{content:"";position:absolute;top:0;bottom:0;left:-10px;width:22px}
+#frame.zoomed #handle{pointer-events:auto;cursor:ew-resize}
+#foot{display:flex;align-items:center;gap:8px;color:var(--slate);font-size:13px}
+#foot .hint{flex:1}
+#foot button{padding:6px 10px;background:#142725;color:var(--ink);border-color:#35534b}
+#foot button:disabled{opacity:.5;cursor:default}
+#foot button:hover{background:#264b40}
+#foot a{color:var(--sage);text-decoration:none;padding:5px}
+#foot a:hover{text-decoration:underline}
+kbd{font:12px Consolas,monospace;color:var(--ink);padding:2px 5px;border:1px solid var(--line);border-radius:4px}
+#scene:fullscreen{border:0;padding:0}
+body.failed #frame{display:none}
+#error{display:none;color:var(--ink);padding:32px}
+body.failed #error{display:block}
+@media(max-width:1130px){main{grid-template-columns:192px minmax(0,1fr);gap:0 10px;padding:0 14px 12px}#items img{width:43px;height:35px}#items button{gap:8px;padding-left:7px;font-size:14px}#items small{font-size:11px}#type{display:none}#views button{font-size:13px;padding:4px 7px}#foot .hint{font-size:12px}.metric{display:none}}
+@media(max-width:830px),(max-height:620px){main{display:flex;flex-direction:column;gap:6px}aside{display:none}header{margin:0;padding:6px 0}section{flex:1;gap:6px}.titlebar{min-height:40px}#mobile{min-width:0;display:block;background:#1d3933;padding:7px;max-width:50%}#title{display:none}.buttons{margin-left:auto}#foot .hint{flex:1;font-size:0}#foot .hint:before{content:'Drag to compare';font-size:12px}}
+@media(max-width:570px){.count,.eyebrow{display:none}.buttons button{padding:6px 5px;font-size:13px}#views{flex-wrap:nowrap;overflow:auto;scrollbar-width:thin}#views button{flex:none}#foot .hint{display:none}#foot button,#foot a{padding:4px 6px;font-size:12px}main{padding:0 9px 8px}#foot{justify-content:space-between}#brand{font-size:19px}#mobile{font-size:13px;max-width:41%}#scene{border:0}section{grid-template-rows:auto auto minmax(0,1fr) auto}.tag{font-size:10px;padding:3px 6px;top:5px}}
+</style>
+<body data-mode="compare">
+<main>
+<header><span id="brand"><svg width="30" height="29" viewBox="0 0 30 29" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M2 13 15 2l13 11M5 11v15h20V11M9 26V14h12v12M9 18h12M9 22h12"/></svg>TechSim</span><span class="eyebrow">Workbench review</span><span class="count"><b>20</b> devices &nbsp; / &nbsp; <b>250</b> paired views</span></header>
+<aside><div class="railTitle"><h2>On the bench</h2><button id="prev" aria-label="Previous device" title="Previous device (K)">‹</button><button id="next" aria-label="Next device" title="Next device (J)">›</button></div>
+<nav id="items" aria-label="Devices"></nav></aside>
+<section aria-label="View comparisons">
+<div class="titlebar"><select id="mobile" aria-label="Device"></select><div id="title"><h1 id="model"></h1><div id="type"></div></div>
+<div class="buttons" aria-label="Image mode">
+<button data-mode="first" title="Before (1)">Before</button><button data-mode="compare" title="Compare (2)">Compare</button><button data-mode="latest" title="Updated (3)">Updated</button></div></div>
+<nav id="views" aria-label="View"></nav>
+<div id="scene">
+<div id="frame" style="--cut:50%">
+<div class="layer" id="latest"><img id="right" draggable="false" alt=""></div>
+<div class="layer" id="first"><img id="left" draggable="false" alt=""></div>
+<span class="tag left compare">Before</span><span class="tag right compare">Updated</span>
+<input id="scrub" class="compare" aria-label="Percent showing the original view" type="range" min="0" max="100" step="1" value="50">
+<div id="split" class="compare"><span id="handle">↔</span></div>
+</div><div id="error" role="alert">This pair is missing. Keep the Workbench views folder beside this review.</div>
+</div>
+<div id="foot"><span class="hint">Drag to compare &nbsp; <kbd>J</kbd> <kbd>K</kbd> devices &nbsp; <kbd>←</kbd> <kbd>→</kbd> views</span>
+<span class="metric">1600 × 900</span><a id="full" target="_blank" rel="noopener">Open updated ↗</a>
+<button id="zoom" title="Magnify or return to fit (Z)">2× detail</button>
+<button id="expand" title="Full screen (F)">Full screen</button>
+</div>
+</section>
+</main>
+<script>
+'use strict'
+const collection=/*ALBUM*/;
+const $=id=>document.getElementById(id), scene=$('scene'), frame=$('frame'), slider=$('scrub')
+let model='laptop', view='turn', mode='compare', zoom=1, cx=.5, cy=.5, gesture=null, serial=0
+const buttons=[...document.querySelectorAll('button[data-mode]')]
+const current=()=>collection.find(it=>it.id===model)
+function reflect(){
+ const next='#'+[model,view,mode].join('/')
+ if(next!==location.hash)history.replaceState(null,'',next)
+}
+function setMode(v){
+ mode=v; document.body.dataset.mode=v
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.mode===v))
+ $('full').href=(v==='first'?$('left'):$('right')).src
+ $('full').textContent=v==='first'?'Open original ↗':'Open updated ↗'
+ reflect()
+}
+function select(i){
+ model=collection[(i+collection.length)%collection.length].id; refresh()
+}
+function cycle(n){
+ const keys=Object.keys(current().views)
+ view=keys[(keys.indexOf(view)+n+keys.length)%keys.length];refresh()
+}
+function move(n){select(collection.indexOf(current())+n)}
+for(const entry of collection){
+ const tile=document.createElement('button');tile.dataset.id=entry.id
+ const picture=new Image();picture.alt='';picture.loading='lazy'
+ picture.src='Workbench views/latest/back-'+entry.id+'.jpg'
+ const name=document.createElement('span'), type=document.createElement('small')
+ name.textContent=entry.name; type.textContent=entry.type;name.append(type);tile.append(picture,name)
+ tile.onclick=()=>{model=entry.id;refresh()};$('items').append(tile)
+ $('mobile').add(new Option(entry.name+' · '+entry.type,entry.id))
+}
+function cut(n){
+ slider.value=Math.round(n)
+ frame.style.setProperty('--cut',slider.value+'%')
+}
+function fit(){
+ const w=Math.floor(Math.min(scene.clientWidth,scene.clientHeight*16/9))
+ frame.style.width=w+'px';frame.style.height=w*9/16+'px';draw()
+}
+function draw(){
+ const x=-Math.max(0,Math.min(zoom-1,cx*zoom-.5))*frame.clientWidth
+ const y=-Math.max(0,Math.min(zoom-1,cy*zoom-.5))*frame.clientHeight
+ for(const el of [$('left'),$('right')])el.style.transform='translate('+x+'px,'+y+'px) scale('+zoom+')'
+ $('zoom').textContent=zoom===1?'2× detail':'Fit image'
+ frame.classList.toggle('zoomed',zoom!==1)
+}
+function magnify(x=.5,y=.5){
+ zoom=zoom===1?2:1; cx=x;cy=y;draw()
+}
+function loadPair(file){
+ const key=++serial
+ document.body.classList.remove('failed');frame.classList.add('wait')
+ let loaded=0
+ const title=current().name+' • '+current().views[view]
+ for(const [side,directory,tag] of [['left','first','Before'],['right','latest','Updated']]){
+  const target=$(side)
+  target.onload=()=>{if(key===serial && ++loaded===2)frame.classList.remove('wait')}
+  target.onerror=()=>{if(key===serial)document.body.classList.add('failed')}
+  target.alt=title+' · '+tag
+  target.src='Workbench views/'+directory+'/'+file
+ }
+}
+function refresh(){
+ const item=current()
+ if(!Object.hasOwn(item.views,view))view='open'
+ $('model').textContent=item.name;$('type').textContent=item.type;$('mobile').value=model
+ document.title=item.name+' · '+item.views[view]+' · TechSim'
+ for(const tile of $('items').children){
+  const sel=tile.dataset.id===model
+  tile.setAttribute('aria-pressed',String(sel))
+  if(sel)tile.scrollIntoView({block:'nearest'})
+ }
+ const tabs=$('views'),wasTab=tabs.contains(document.activeElement)
+ tabs.replaceChildren()
+ for(const [key,title] of Object.entries(item.views)){
+  if(['parts','response','table'].includes(key)){
+   const line=document.createElement('span');line.className='group';tabs.append(line)
+  }
+  const tab=document.createElement('button');tab.textContent=title
+  tab.setAttribute('aria-pressed',String(view===key));tab.dataset.view=key
+  tab.onclick=()=>{view=key;refresh()};tabs.append(tab)
+ }
+ const active=tabs.querySelector('[aria-pressed="true"]')
+ if(wasTab)active.focus({preventScroll:true})
+ if(tabs.scrollWidth>tabs.clientWidth)active.scrollIntoView({block:'nearest',inline:'center'})
+ loadPair(view+'-'+model+'.jpg');setMode(mode);fit()
+}
+function restore(){
+ const [device,angle,v]=location.hash.slice(1).split('/')
+ if(collection.some(x=>x.id===device))model=device
+ if(Object.hasOwn(current().views,angle))view=angle
+ if(['first','latest','compare'].includes(v))mode=v
+ refresh()
+}
+function local(e){
+ const r=frame.getBoundingClientRect()
+ return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]
+}
+frame.addEventListener('pointerdown',e=>{
+ if(e.button!==0)return
+ const [x,y]=local(e)
+ const scrub=mode==='compare'&&(zoom===1||e.target.closest('#split'))
+ if(!scrub&&zoom===1)return
+ e.preventDefault();frame.setPointerCapture(e.pointerId)
+ gesture={x,y,cx,cy,scrub}
+ if(scrub)cut(100*x)
+})
+frame.addEventListener('pointermove',e=>{
+ if(!gesture)return
+ const [x,y]=local(e)
+ if(gesture.scrub)cut(100*x)
+ else{
+  cx=Math.max(.25,Math.min(.75,gesture.cx+(gesture.x-x)/zoom))
+  cy=Math.max(.25,Math.min(.75,gesture.cy+(gesture.y-y)/zoom));draw()
+ }
+})
+frame.addEventListener('lostpointercapture',()=>gesture=null)
+frame.addEventListener('dblclick',e=>magnify(...local(e)))
+slider.oninput=()=>cut(Number(slider.value))
+$('mobile').onchange=e=>{model=e.target.value;refresh()}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1)
+$('zoom').onclick=()=>magnify()
+async function fullscreen(){
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await scene.requestFullscreen()}
+ catch{window.open($('full').href,'_blank','noopener')}
+}
+$('expand').onclick=fullscreen
+buttons.forEach(b=>b.onclick=()=>setMode(b.dataset.mode))
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target===$('mobile'))return
+ if(e.target===slider&&e.key.startsWith('Arrow'))return
+ const op={j:()=>move(1),k:()=>move(-1),arrowleft:()=>cycle(-1),arrowright:()=>cycle(1),
+  '1':()=>setMode('first'),'2':()=>setMode('compare'),'3':()=>setMode('latest'),
+  z:()=>magnify(),f:fullscreen,home:()=>cut(50)}[e.key.toLowerCase()]
+ if(op){e.preventDefault();op()}
+})
+new ResizeObserver(fit).observe(scene)
+window.addEventListener('hashchange',restore)
+restore()
+</script>
+</body>
+</html>
+

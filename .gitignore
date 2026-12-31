@@ -1,0 +1,20 @@
+.godot/
+build/
+*.tmp
+*.log
+*.pck
+*.exe
+export_credentials.cfg
+__pycache__/
+*.pyc
+
+# Keep local captures, caches and player data out of the project.
+.scratch/
+*.buf
+*.zip
+*.mkv
+*.save
+*.save.bak
+*.token
+.env
+.env.*

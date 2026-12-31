@@ -1,0 +1,92 @@
+{
+  "key": {
+    "promptText": "A premium stylized 3D key visual for an original warm small-town electronics game. Inside a suburban home garage in the Pacific Northwest at golden hour, viewed just above a worn oak workbench looking across a green cutting mat toward the sunny open door. On the right foreground a beautifully crafted original ivory game controller with charcoal grip pads and two black thumbsticks, next to an emerald circuit board, amber precision driver, four tiny silver screws and a steaming green enamel cup with a gold rim; a small sleeping beagle puppy with caramel floppy ears, white forehead stripe, white muzzle, tricolor brown back and black nose curls up behind the workbench on an orange fabric couch, its chin peeking over the bench. A neighborhood of craftsman houses behind a front lawn, glowing Acer leaves carried by the breeze, suspended dust motes, exposed cedar beams, brick columns, toasty filament bulbs, pothos vines. Composition weighted right, large calm deep green shadow on the left third reserved for later overlay. Subtle cinematic bokeh yet detailed sharp foreground, premium hand-painted PBR surfaces with tangible texture and carefully art-directed light. Landscape, edge to edge. Keep the entire frame textless, no lettering, no logo or interface.",
+    "ratio": "16:9",
+    "imageSize": "4K",
+    "count": 1
+  },
+  "supply": {
+    "promptText": "A beautifully detailed macro editorial render for the illustrated repair notebook in a prestige stylized 3D game. Pine green PCB soldermask, satin gold traces, matte charcoal, ivory connectors, just a hint of amber. Neutral warm task light from upper left, crisp clean shadows, soft reflected teal edge light from the right. Expensive tactile materials and subtly hand-painted texture. Tight shot on the physical assembly, viewed 35 degrees above the surface. Bold silhouette, simple composition and precise geometric detail, polished museum-quality industrial illustration. Entire focus subject within middle 70 percent with breathing room on each side, edges continue as background. Textless and free of markings, characters, labels, symbols, diagrams, borders and logos. Two tiny exposed circular gold test pads on a dark emerald motherboard, contacted by exactly two sharp polished multimeter probes. Black insulated probe entering the scene diagonally from the left, red probe from right. The two steel points sit on separate, clearly distinct round pads. A small ivory latching socket in back, unfocused. No hands or screens.",
+    "ratio": "16:9",
+    "imageSize": "2K",
+    "count": 1
+  },
+  "path": {
+    "promptText": "A beautifully detailed macro editorial render for the illustrated repair notebook in a prestige stylized 3D game. Pine green PCB soldermask, satin gold traces, matte charcoal, ivory connectors, just a hint of amber. Neutral warm task light from upper left, crisp clean shadows, soft reflected teal edge light from the right. Expensive tactile materials and subtly hand-painted texture. Tight shot on the physical assembly, viewed 35 degrees above the surface. Bold silhouette, simple composition and precise geometric detail, polished museum-quality industrial illustration. Entire focus subject within middle 70 percent with breathing room on each side, edges continue as background. Textless and free of markings, characters, labels, symbols, diagrams, borders and logos. Hero detail of an isolated, unpowered narrow copper circuit track linking two round plated gold pads on a pine-green PCB. A deep, fine fracture crosses the thin metallic track midway, revealing a narrow dark gap. Sharp focus on gold pads and break, distant passive components dissolve into soft shadow. No tools.",
+    "ratio": "16:9",
+    "imageSize": "2K",
+    "count": 1
+  },
+  "visual": {
+    "promptText": "A beautifully detailed macro editorial render for the illustrated repair notebook in a prestige stylized 3D game. Pine green PCB soldermask, satin gold traces, matte charcoal, ivory connectors, just a hint of amber. Neutral warm task light from upper left, crisp clean shadows, soft reflected teal edge light from the right. Expensive tactile materials and subtly hand-painted texture. Tight shot on the physical assembly, viewed 35 degrees above the surface. Bold silhouette, simple composition and precise geometric detail, polished museum-quality industrial illustration. Entire focus subject within middle 70 percent with breathing room on each side, edges continue as background. Textless and free of markings, characters, labels, symbols, diagrams, borders and logos. A brass-handled circular jeweller's loupe tilted over a green printed circuit board magnifies a row of neatly soldered fine-pitch legs of a charcoal chip. Sunlight and a warm strip highlight trace the brass rim, crisp refraction through glass, tattered oak bench behind, no hands.",
+    "ratio": "16:9",
+    "imageSize": "2K",
+    "count": 1
+  },
+  "response": {
+    "promptText": "A beautifully detailed macro editorial render for the illustrated repair notebook in a prestige stylized 3D game. Pine green PCB soldermask, satin gold traces, matte charcoal, ivory connectors, just a hint of amber. Neutral warm task light from upper left, crisp clean shadows, soft reflected teal edge light from the right. Expensive tactile materials and subtly hand-painted texture. Tight shot on the physical assembly, viewed 35 degrees above the surface. Bold silhouette, simple composition and precise geometric detail, polished museum-quality industrial illustration. Entire focus subject within middle 70 percent with breathing room on each side, edges continue as background. Textless and free of markings, characters, labels, symbols, diagrams, borders and logos. A precisely exploded mushroom thumbstick of a game controller. Single black textured rubber thumb cap suspended just above its pale steel shaft on a cubical teal and chrome electromechanical gimbal module, isolated from a thin ivory shell. Green board underneath. Coaxial vertical exploded view, clearly visible gap between the three layers.",
+    "ratio": "16:9",
+    "imageSize": "2K",
+    "count": 1
+  },
+  "load": {
+    "promptText": "A beautifully detailed macro editorial render for the illustrated repair notebook in a prestige stylized 3D game. Pine green PCB soldermask, satin gold traces, matte charcoal, ivory connectors, just a hint of amber. Neutral warm task light from upper left, crisp clean shadows, soft reflected teal edge light from the right. Expensive tactile materials and subtly hand-painted texture. Tight shot on the physical assembly, viewed 35 degrees above the surface. Bold silhouette, simple composition and precise geometric detail, polished museum-quality industrial illustration. Entire focus subject within middle 70 percent with breathing room on each side, edges continue as background. Textless and free of markings, characters, labels, symbols, diagrams, borders and logos. Close-up of a machined aluminum knurled control dial and tiny amber pilot lamp on the dark green enamel front of a vintage bench electronic load. Precision white tick marks around the dial only. Bronze fins and a glazed ceramic resistor behind the dial, a glow reflected in the brushed metal. No digits.",
+    "ratio": "16:9",
+    "imageSize": "2K",
+    "count": 1
+  },
+  "contacts": {
+    "promptText": "A beautifully detailed macro editorial render for the illustrated repair notebook in a prestige stylized 3D game. Pine green PCB soldermask, satin gold traces, matte charcoal, ivory connectors, just a hint of amber. Neutral warm task light from upper left, crisp clean shadows, soft reflected teal edge light from the right. Expensive tactile materials and subtly hand-painted texture. Tight shot on the physical assembly, viewed 35 degrees above the surface. Bold silhouette, simple composition and precise geometric detail, polished museum-quality industrial illustration. Entire focus subject within middle 70 percent with breathing room on each side, edges continue as background. Textless and free of markings, characters, labels, symbols, diagrams, borders and logos. An emerald edge card pulled out and angled upward, with a row of parallel worn gold edge connector fingers in sharp focus. A single streak of dull grey-brown tarnish crosses three central pads, pristine polished surrounding fingers. Crisp thin FR4 profile and vias.",
+    "ratio": "16:9",
+    "imageSize": "2K",
+    "count": 1
+  },
+  "harness": {
+    "promptText": "A beautifully detailed macro editorial render for the illustrated repair notebook in a prestige stylized 3D game. Pine green PCB soldermask, satin gold traces, matte charcoal, ivory connectors, just a hint of amber. Neutral warm task light from upper left, crisp clean shadows, soft reflected teal edge light from the right. Expensive tactile materials and subtly hand-painted texture. Tight shot on the physical assembly, viewed 35 degrees above the surface. Bold silhouette, simple composition and precise geometric detail, polished museum-quality industrial illustration. Entire focus subject within middle 70 percent with breathing room on each side, edges continue as background. Textless and free of markings, characters, labels, symbols, diagrams, borders and logos. A tiny ivory plastic wire harness plug with a bundle of four separate parallel red, cream, yellow and black wires on the right, its two registering tabs suspended JUST SHORT of seating in the matching small white board-mounted socket at left. Show the dark gap with the copper contacts between the two disconnected halves. Perfectly aligned. Keep sharp.",
+    "ratio": "16:9",
+    "imageSize": "2K",
+    "count": 1
+  },
+  "card": {
+    "promptText": "A beautifully detailed macro editorial render for the illustrated repair notebook in a prestige stylized 3D game. Pine green PCB soldermask, satin gold traces, matte charcoal, ivory connectors, just a hint of amber. Neutral warm task light from upper left, crisp clean shadows, soft reflected teal edge light from the right. Expensive tactile materials and subtly hand-painted texture. Tight shot on the physical assembly, viewed 35 degrees above the surface. Bold silhouette, simple composition and precise geometric detail, polished museum-quality industrial illustration. Entire focus subject within middle 70 percent with breathing room on each side, edges continue as background. Textless and free of markings, characters, labels, symbols, diagrams, borders and logos. A small green removable rectangular daughtercard, with one central charcoal integrated circuit, four mounting holes and a short row of gold pin headers. It is tilted up a little from a larger pine green motherboard with a shadow in the gap. A tiny silver retaining screw sits off to one side. Warm amber halo of light on the shadowed chip.",
+    "ratio": "16:9",
+    "imageSize": "2K",
+    "count": 1
+  },
+  "pack": {
+    "promptText": "A beautifully detailed macro editorial render for the illustrated repair notebook in a prestige stylized 3D game. Pine green PCB soldermask, satin gold traces, matte charcoal, ivory connectors, just a hint of amber. Neutral warm task light from upper left, crisp clean shadows, soft reflected teal edge light from the right. Expensive tactile materials and subtly hand-painted texture. Tight shot on the physical assembly, viewed 35 degrees above the surface. Bold silhouette, simple composition and precise geometric detail, polished museum-quality industrial illustration. Entire focus subject within middle 70 percent with breathing room on each side, edges continue as background. Textless and free of markings, characters, labels, symbols, diagrams, borders and logos. A small shrinkwrapped navy rechargeable battery pack with rounded corners nested inside a cream game controller shell. One short red wire and one black wire twist together and end at a tiny pale unplugged keyed connector dangling near the matching socket on the green circuit board. Focus on the loose plug over the board, slight blur at edges.",
+    "ratio": "16:9",
+    "imageSize": "2K",
+    "count": 1
+  },
+  "lofi": {
+    "promptText": "A beautiful full-bleed square vinyl LP sleeve illustration for the fictional Pine FM. A vintage silkscreen travel poster with fine tooth paper grain, expressive brush detail, carefully separated large shapes, a limited palette of deep bottle green, dusty turquoise, terracotta, cream, and gold highlights. Cinematic, collectible, warm and handmade. Entirely wordless, no text, characters, brand marks, framing or lettering. A little floppy-eared tricolor beagle with a white muzzle and caramel ears asleep around a dark green ceramic mug on an orange couch, warm sunlight filtering through monstera leaves and a window.",
+    "ratio": "1:1",
+    "imageSize": "2K",
+    "count": 1
+  },
+  "hiphop": {
+    "promptText": "A beautiful full-bleed square vinyl LP sleeve illustration for the fictional Pine FM. A vintage silkscreen travel poster with fine tooth paper grain, expressive brush detail, carefully separated large shapes, a limited palette of deep bottle green, dusty turquoise, terracotta, cream, and gold highlights. Cinematic, collectible, warm and handmade. Entirely wordless, no text, characters, brand marks, framing or lettering. Wide angle looking up at tall brick apartments and old water towers from a neighbourhood basketball court, a pair of sneakers hanging on an overhead cable, an immense amber moon, luminous dusk and strong geometric rhythm.",
+    "ratio": "1:1",
+    "imageSize": "2K",
+    "count": 1
+  },
+  "country": {
+    "promptText": "A beautiful full-bleed square vinyl LP sleeve illustration for the fictional Pine FM. A vintage silkscreen travel poster with fine tooth paper grain, expressive brush detail, carefully separated large shapes, a limited palette of deep bottle green, dusty turquoise, terracotta, cream, and gold highlights. Cinematic, collectible, warm and handmade. Entirely wordless, no text, characters, brand marks, framing or lettering. Low view through tall dry grasses and golden wildflowers to a distant forested ridge, an old sage green pickup parked beside a cedar fence, layers of blue-green foothills and peach sunset rays.",
+    "ratio": "1:1",
+    "imageSize": "2K",
+    "count": 1
+  },
+  "kit": {
+    "promptText": "A premium cinematic still in an original stylized 3D electronics repair game set in a Pacific Northwest neighborhood, carefully art-directed lighting, beautiful painterly PBR texture, hand-worn oak, matte emerald paint and saffron, rich contrast between soft warm lights and teal shadows. Wide horizontal composition for an illustrated chapter heading, all important imagery in the center horizontal band. Clean, extremely appealing, believable. No text, no symbols, no humans, no words, no signage or brand marks. A warm yellow 1970s rotary telephone with a cream coiled cord on the wood counter of a tiny storefront parts shop beside little grey component drawers with brass knobs, a couple of loose resistors and two little kraft parcels tied in jute string. Shallow depth of field, round glass lamp highlights. Early afternoon.",
+    "ratio": "16:9",
+    "imageSize": "2K",
+    "count": 1
+  },
+  "dusk": {
+    "promptText": "A premium cinematic still in an original stylized 3D electronics repair game set in a Pacific Northwest neighborhood, carefully art-directed lighting, beautiful painterly PBR texture, hand-worn oak, matte emerald paint and saffron, rich contrast between soft warm lights and teal shadows. Wide horizontal composition for an illustrated chapter heading, all important imagery in the center horizontal band. Clean, extremely appealing, believable. No text, no symbols, no humans, no words, no signage or brand marks. On a quiet American suburban street at dusk, a modest single-storey cedar bungalow under the pines. A soft light spills from the windows, a warm porch light by the fully CLOSED white garage door at the side of the home facing the street. Viewed from the sidewalk beyond the front lawn. A small yellow mailbox. Early fireflies. Soft fading apricot sky and cool blue hour shadows. Feeling of coming home.",
+    "ratio": "16:9",
+    "imageSize": "2K",
+    "count": 1
+  }
+}

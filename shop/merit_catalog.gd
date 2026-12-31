@@ -1,0 +1,62 @@
+extends RefCounted
+## Display order is stable. The string keys, never array positions or names,
+## identify a milestone in both the career and the local player profile.
+const CATEGORIES:=["Investigation","Bench skills","Workshop","Pine Street","Business"]
+const ICONS:=["scope","driver","gear","home","cash"]
+# category, title, requirement, goal
+const BADGES:={
+	"load":[0,"Under Strain","Run a load test before fixing bad contacts or a failing card.",1],
+	"contrast":[0,"Process of Elimination","Return a repair with both normal and faulty intake readings.",1],
+	"precise":[0,"Two Clues","In Engineering, solve an unguided ticket in two tests with no errors.",1],
+	"link":[0,"Broken Path","Check continuity before repairing a cracked link.",1],
+	"double":[0,"The Other Culprit","Find and fix both faults on a double-fault ticket.",1],
+	"memo":[0,"Margin Notes","Write a diagnostic note and return the device.",1],
+	"scope":[0,"A Closer Look","Inspect a customer device under the microscope.",1],
+	"proof":[0,"Back in Range","Measure a faulty point, fix it and confirm a normal reading.",1],
+	"causes":[0,"Same Shell, New Story","Master two different faults on the same device model.",2],
+	"testers":[0,"Across the Spectrum","Return repairs using all five types of test equipment.",5],
+
+	"first":[1,"Back in One Piece","Hand a working device back to its owner.",1],
+	"seam":[1,"One Smooth Stroke","Open a whole seam in one sweep and return the device.",1],
+	"perfect":[1,"Exacting Standards","Earn a manual 100% after the opening ticket in Engineering.",1],
+	"paste":[1,"Cool Under Pressure","Restore the thermal contact on a desktop PC by hand.",1],
+	"module":[1,"Snug Fit","Reseat a faulty module by hand and return the device.",1],
+	"key":[1,"Room to Type","Fix a sticking space bar by hand and return the keyboard.",1],
+	"micro":[1,"Steady Hands","In Engineering, rework a cracked link by hand and pass verification.",1],
+	"reopen":[1,"Second Look","Reopen a device and earn at least 95% on its return.",1],
+	"streak":[1,"In Good Hands","Return five repairs in a row on time at 95% or better.",5],
+	"models":[1,"Every Shape and Size","Return all twenty models in one career.",20],
+
+	"rental":[2,"Borrowed Time","Borrow from Kit under Testers. Return the repair to settle $6. Own all five? Use a new ticket.",1],
+	"driver":[2,"Power in Hand","Collect and equip an electric screwdriver.",1],
+	"own":[2,"A Dock for Every Job","Buy and collect all four optional testers.",4],
+	"lens":[2,"Wider View","Collect the wide microscope lens from Kit.",1],
+	"restore":[2,"A Coat of Paint","Restore the garage.",1],
+	"precision":[2,"A Place for Everything","Install the precision station.",1],
+	"cycle":[2,"Clockwork","Complete a cycle at the precision station.",1],
+	"future":[2,"An Extra Pair of Arms","Install the dual robot arms.",1],
+	"robot":[2,"Teach by Example","Verify and return a repair performed by the robot arms.",1],
+	"level":[2,"Top of the Street","Reach level 7, Pine Street pro.",7],
+
+	"dog":[3,"Shop Supervisor","Give Bean a pet.",1],
+	"brew":[3,"Another Round","Brew a fresh cup at the coffee machine.",1],
+	"plants":[3,"Green Thumb","Water all seven plants in one day.",7],
+	"radio":[3,"Taking Requests","Choose five different tracks on the garage radio.",5],
+	"photo":[3,"Wish You Were Here","Save a picture of the shop in photo mode.",1],
+	"pin":[3,"On the Fridge","Pin a postcard from a neighbor, Kit or Rosa.",1],
+	"pair":[3,"Both Good to Go","Return both devices from one visit.",1],
+	"regular":[3,"The Usual","Earn a regular customer’s trust bonus.",1],
+	"neighbors":[3,"Around the Block","Return a repair to all fifteen neighbors in one career.",15],
+	"letters":[3,"Yours Truly","Earn a third postcard from the same customer.",3],
+
+	"bonus":[4,"Work of Merit","Earn a quality bonus when shelving a finished repair.",1],
+	"shelf":[4,"Ready When You Are","Have three verified repairs ready for pickup at once.",3],
+	"day":[4,"Busy Counter","Hand back three devices on the same day.",3],
+	"tips":[4,"Keep the Change","Collect $100 in tips in one career.",100],
+	"reserve":[4,"Rainy Day Fund","Have $500 left after paying Rosa, clear of Kit’s tab.",500],
+	"rent":[4,"Another Sunday","Pay the weekly rent and power bill.",1],
+	"profit":[4,"In the Black","Finish a profitable week after rent without counting credit.",1],
+	"patient":[4,"Planning Ahead","Finish a rent-paid week with a paid repair and no rush fees.",1],
+	"plans":[4,"Made to Order","Have all three custom computer designs accepted.",3],
+	"month":[4,"Four Sundays","Cover four weeks of rent and power in one career.",4],
+}

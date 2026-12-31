@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TechSim • Studio review</title>
+<style>
+:root{--ink:#123932;--paper:#f7f3e9;--gold:#e4b467;--hair:rgba(25,60,55,.17);--meta:#577168}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.42 "Segoe UI",sans-serif}
+header,section,footer{padding:0 clamp(20px,4.7vw,90px)}header{height:74px;background:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:15px;color:var(--paper)}
+h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-1.4px;font-weight:750;display:flex;align-items:center;gap:12px}h1 svg{width:32px}
+h2{font:normal clamp(30px,3.4vw,50px)/1.1 Georgia,serif;letter-spacing:-.04em}h3{font-weight:600;font-size:18px;letter-spacing:-.02em}
+small,summary{font:600 12px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:1.7px}small{color:var(--meta)}
+nav{display:flex;gap:28px}a{color:inherit;text-underline-offset:4px}nav a{text-decoration:none;font-size:15px}nav a:hover,button:hover{color:#b67928}
+button{font:inherit;font-size:14px;color:inherit;cursor:pointer;background:none;text-align:left;border:0}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #bd852f;outline-offset:1px}
+#studio{margin-top:25px;display:grid;gap:clamp(16px,2.3vw,45px);grid-template-columns:240px minmax(0,auto)}
+aside{display:flex;flex-direction:column;gap:3px;max-height:clamp(545px,76vh,880px);overflow-y:auto;scrollbar-width:thin;padding-right:5px}aside small{margin-top:8px}aside small:not(:first-child){margin-top:13px}
+aside button{padding:9px 10px 9px 13px;border-radius:7px;display:flex;align-items:center;gap:11px;min-height:43px;font-weight:510;font-size:15px}
+aside button span.idx{color:#72847e;font:13px Consolas,monospace;margin-right:4px}
+aside button:hover{background:#eee8da;color:var(--ink)}
+button[aria-pressed=true],aside button[aria-pressed=true]:hover{background:var(--ink);color:#fff}
+aside button[aria-pressed=true] span.idx{color:var(--gold)}
+.stage{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;height:clamp(490px,68vh,820px);min-width:0;background:radial-gradient(ellipse at center,#fffaf0,#ebe4d7 70%,#d9d2c5);border:1px solid #e2dcd0}
+canvas{height:100%;width:100%;display:block;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+.caption{left:25px;top:20px;position:absolute;pointer-events:none}
+.caption h2{margin-top:6px;font-size:clamp(28px,2.4vw,43px)}
+#info{font-size:13px;color:#54685e;margin-top:5px}
+#loading{position:absolute;inset:45% 10%;text-align:center;pointer-events:none}
+.bar{position:absolute;display:flex;align-items:center;gap:5px;bottom:18px;left:20px;right:20px;flex-wrap:wrap}
+.bar button,.bar a,.chip{background:#faf8f1dc;border:1px solid var(--hair);display:inline-block;padding:7px 13px;border-radius:18px;text-decoration:none;font-size:13px;line-height:1.1}
+.bar button:hover,.bar a:hover,.chip:hover{border-color:var(--ink);color:var(--ink);background:white}
+.bar button[aria-pressed=true]{color:white;background:var(--ink)}
+.bar a{margin-left:auto}.bar a::before{content:"↓ ";font-weight:bold}
+#note{margin-top:12px;font-size:14px;color:#56685f;display:flex;justify-content:space-between;gap:12px}
+hr{border:none;border-top:1px solid var(--hair);margin:38px 0}
+#records h2,#refs h2{margin:6px 0 23px}
+#music{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:30px}
+.record{color:white;overflow:hidden;isolation:isolate;position:relative;border-radius:14px;background:linear-gradient(130deg,#1b4639,#376254);padding:24px}
+.record:after{position:absolute;top:-84px;right:-56px;content:"";background:repeating-radial-gradient(closest-side,#060a09 0 3px,#353d35 4px);width:256px;height:256px;border-radius:100%;opacity:.23;z-index:-1}
+.record:nth-child(2){background:linear-gradient(130deg,#664131,#8a5a37)}.record:nth-child(3){background:linear-gradient(130deg,#1f373a,#44646b)}
+.record small{color:#ffe0ae}.record h3{margin:18px 0 3px;font:normal clamp(21px,2vw,29px)/1.24 Georgia,serif;letter-spacing:-.03em}.record p{font-size:14px;min-height:40px;opacity:.87}
+audio{width:100%;height:37px;margin-top:22px}
+#fx{margin-top:12px;display:grid;gap:6px 14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#fx button{padding:12px 8px;border-bottom:1px solid var(--hair);display:flex;align-items:center;gap:10px}
+#fx button:before{content:"▶";width:27px;height:27px;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:white;font-size:11px}
+#fx button.playing:before{background:#c48331;content:"■"}
+#refs>p{max-width:70ch;margin-bottom:16px;color:var(--meta)}
+#refsdiv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#refsdiv a{text-decoration:none;display:block}
+#refsdiv img{display:block;width:100%;aspect-ratio:1.5;object-fit:contain;background:#e0d7c8;margin-bottom:9px;border-radius:8px}
+footer{display:flex;justify-content:space-between;border-top:1px solid var(--hair);gap:16px;margin-top:45px;padding-top:20px;padding-bottom:24px;color:var(--meta);font-size:13px}
+body.shot header,body.shot aside,body.shot .caption,body.shot .bar,body.shot #note,body.shot #records,body.shot #refs,body.shot footer{display:none}
+body.shot #studio{display:block;padding:0;margin:0}body.shot .stage{width:100vw;height:100vh;border:0;border-radius:0}
+@media(max-width:940px){#studio{grid-template-columns:190px minmax(0,auto)}aside button{font-size:13px;padding-left:7px}#music{grid-template-columns:1fr}#fx{grid-template-columns:repeat(3,1fr)}#note{flex-direction:column}#refsdiv{grid-template-columns:1fr 1fr}}
+@media(max-width:740px){nav a{font-size:12px}nav{gap:12px}header{height:62px}h1{font-size:21px}h1 svg{width:22px}#studio{display:flex;flex-direction:column;margin-top:12px}aside{display:flex;flex-direction:row;overflow-x:auto}aside button{white-space:nowrap}aside small{display:none}#fx{grid-template-columns:1fr 1fr}.stage{height:60vh;min-height:390px}.caption{left:14px;top:12px}.bar{left:12px;right:12px}.bar button,.bar a{font-size:12px;padding:6px 8px}#note{font-size:13px}}
+</style>
+</head>
+<body>
+<header><h1><svg viewBox="0 0 32 32" fill="none" stroke="#e4b467" stroke-width="2.6" stroke-linecap="round"><path d="M4 27V12L16 3L28 12V27M10 26V16H22V26M16 16V26"/></svg>TechSim</h1><nav><a href="#studio">3D models</a><a href="#records">Listen</a><a href="#refs">ImageGen</a></nav></header>
+<section id="studio">
+<aside id="catalog" aria-label="Choose a model"></aside>
+<div>
+<div class="stage">
+<canvas id="model" aria-label="Drag to rotate. Scroll to zoom. Right drag to pan."></canvas>
+<div class="caption"><small id="tag">Runway &nbsp; / &nbsp; Original models</small><h2 id="title"></h2><p id="info"></p></div>
+<div id="loading">Opening the model…</div>
+<div class="bar"><button id="spin" aria-pressed="false">Turntable</button><button id="front">Front</button><button id="back">Back</button><button id="reset">Reset</button><button id="surface" aria-pressed="false">Wireframe</button><a id="file" download>Original GLB</a></div>
+</div>
+<div id="note"><span id="notes"></span><span>Drag to rotate · Wheel to zoom · Right-drag to pan</span></div>
+</div></section>
+<section id="records"><hr><small>Runway recordings &nbsp; / &nbsp; In-game lo-fi mixes</small><h2>The workshop sessions</h2><div id="music"></div>
+<small>Runway &nbsp; / &nbsp; Original effects &nbsp; / &nbsp; 2 seconds each</small><div id="fx"></div></section>
+<section id="refs"><hr><small>ImageGen &nbsp; / &nbsp; Art direction</small><h2>From the workbench</h2><p>Open each image at full resolution. These are design references and texture sources. The interactive game uses separately built hardware and repair parts.</p><div id="refsdiv"></div></section>
+<footer><div>TechSim · Garage 01 &nbsp; / &nbsp; Private production review</div><a href="viewer/THREE-license.txt">Three.js license</a></footer>
+<script src="viewer/catalog.js"></script><script src="viewer/studio.js"></script>
+</body></html>

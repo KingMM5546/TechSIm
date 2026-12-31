@@ -1,0 +1,10 @@
+# Match the reviewed bytes on Windows and other systems, including import records.
+* -text
+*.png binary
+*.jpg binary
+*.webp binary
+*.glb binary
+*.hdr binary
+*.scn binary
+*.wav binary
+*.ogg binary

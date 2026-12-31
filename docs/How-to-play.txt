@@ -1,0 +1,518 @@
+TechSim    /    Neighborhood Repairs    /    Build 4
+After Hours    •    Windows x64    •    Keyboard and mouse
+
+
+START HERE
+
+Double-click TechSim.exe. Extract the ZIP first if you received the archive.
+The game runs offline. This local Windows playtest is unsigned.
+
+Choose Play for Cozy, Engineering or Practice. Continue resumes the local
+run. If this is your first time in Build 4 and a valid Build 3 run is on
+this computer, Continue lets you preview it and copy it across.
+
+Want to see the bench right away? Choose Play → Practice.
+Pick a model, drag to turn it, right-click to flip it and scroll to zoom.
+Choose a fault to rehearse or take a blind case. Set the mode and driver.
+Practice supplies the gear and materials. You keep your campaign, money and
+tickets. Use Esc to leave the bench and review your results. A practice
+case ends when you leave it. It never spends anything in your campaign.
+
+Choose Cozy for a gentler diagnosis and guided placement without the deadline.
+Choose Engineering for manual drags, matching fasteners, evidence that rules
+out competing causes, more costly mistakes and commitments due by 5 PM.
+A second run replaces this build’s campaign only after confirmation.
+Maya always brings the starter controller. Other visits vary from run to
+run. You can get two of the same device with different faults. Loading a
+save keeps the tickets already booked for that day.
+
+F4 opens Career & travel while you’re walking, in the planner or paused.
+Overview shows your next milestone and how much you can spend. Locations
+takes you between the garage and stores you own. Check Contracts for
+specialist jobs, Automation for the crew and Memories for the story so far.
+
+
+KEY BINDINGS
+
+Change garage and bench keys in Options → Controls. On a dedicated
+instrument or camera, the keys printed on it take priority over a custom
+mute shortcut. For example, Space still takes photos and freezes a scope
+trace. In menus, lessons and inspectors, arrows and Space navigate or
+activate the focused control. While typing, letters go into your notes.
+If a shortcut is busy, return to the garage or bench. At the title,
+choose Options → Sound → Unmute.
+
+
+MONDAY MORNING
+
+Sit with Bean and finish your coffee. Esc skips the morning. The small
+ivory wall switch is by the couch, above the arm with the coffee. Face
+it and press E. Walk with W A S D and look with the mouse. Use E at
+stations. Tab opens the planner with your tickets, floor plan, home bill
+and Field notes. Pin a destination to get directions around the room.
+
+At drop-off, accept Maya’s controller. Each device holds one of five bays
+until pickup. A neighbor can leave two devices. Review everyone waiting
+to take a batch. You can skip the wait at the counter. Store the tray at
+the shelf, select the controller’s bay and bring it to the workbench.
+
+Open Tests with G. Connect your input dock. Listen to the complaint and
+choose what will help you tell the possible causes apart. Both modes
+offer a first lesson. In Response, press the center Power button on
+Maya’s controller. If it stays dark, choose Record reading. Compare it
+with Supply to see whether power reaches the far end. Review evidence,
+choose a cause and Submit diagnosis before turning the first screw.
+
+Later lessons appear once per issue and can be reopened in Field notes.
+Open J for the current ticket, screws and Measurements.
+H toggles targeting help on the bench. Press F1 for controls.
+At the repair bench, press F3 to repeat the current hint. Your character
+talks through new steps. Options → Guidance lets you choose
+speech, captions, tips and input assistance independently. The Sound page
+has separate controls for the player voice and the neighbors.
+
+
+TEST ON THE DEVICE
+
+G opens Tests. Drag the lead to the device or choose Connect lead.
+Select an instrument. Watch the model as you move the controls. The
+readout keeps track of your inputs. Scroll to zoom and right-drag to
+see another part of the device. R fits the test back into view.
+
+Supply        Turn on 5 V. Keep black on COM, touch IN then OUT with red.
+              Both readings need the same power and reference. Moving the
+              black lead or isolating the feed clears the pair.
+              Compare what enters the fixture with what gets through.
+Continuity    Select ISOLATE. The 5 V feed is locked. Check IN to OUT.
+              OL means the path is beyond the meter’s range.
+Inspection    Move the lens across all three regions. One displaced part
+              can hide a second problem from the camera. Contact film can
+              also lie under the socket, outside the camera’s view.
+Response      Operate the device. On the controller, press Power to check
+              the receiver. A failed wake can be recorded right away.
+              When linked, sweep and click both sticks, press the D-pad
+              and face buttons and compare the two vibration motors.
+              On the keyboard, press and release two letters and both
+              ends of Space. In physical typing mode, press Space twice.
+              The bar shows progress on four required checks. The count
+              includes extra contacts. A miss stays on the map even if
+              a later attempt works. Esc exits typing.
+              On the synth, try a colored pad for a reference tone.
+              Play all three registers. Repeat
+              a pitch to hear how voices A and B alternate. The log counts
+              every missed note separately from the reference tone.
+              Move the mouse crosshair into the ring and compare it with
+              the sensor dot. A laptop has two memory banks. Use F5 and F6
+              for each, F7 for paired and F8 for cooling.
+Load          Set the wattage printed on this device’s fixture. Hold the
+              load control and let the reading settle. A simulated
+              breaker can trip if you go too high.
+
+Record the reading after each check. A normal result can rule things out.
+In Supply, the meter shows the voltage under the red tip. The OUT low
+warning stays with the pair if you finish on the good input. A test can
+finish with a poor result. Record it anyway. It’s a clue.
+In an unguided Engineering diagnosis, collect at least two readings with
+one abnormal result. For new tickets, demonstrate the complaint on the
+device or prove the electrical failure. Compare the supply and isolated
+path when power is missing. Back up a missing link with an electrical
+reading. If contacts have high resistance, check the load too.
+Inspection alone can miss a fault that appears during use.
+Keep going if more than one explanation still fits.
+
+In Cozy and guided lessons you can make an early call. Check how many
+causes fit first. A wrong call lowers quality and can reduce your tip,
+even when the cause fits the readings so far. The report tells you if a
+reading ruled it out. If several causes look alike, try a test that would
+distinguish them. Recording the same test twice updates your notes but
+doesn’t count as a new test. After all five you can revise immediately.
+The hardware stays locked until diagnosis.
+Disconnect the fixture when prompted before opening the housing.
+
+
+USE THE OSCILLOSCOPE
+
+Connect your tester. Press Oscilloscope on the list of instruments.
+The adapter has six simulated outputs. Follow the feed through Source,
+J1, P1 and L1. The logic line at C1 runs near 3.3 V. Return converts the
+device response into a sequence of pulses. The adapter’s sensor names
+appear on page five of its field notes.
+
+• Select A or B, then click a jack. You can also drag the leads. Number
+  keys 1 to 6 patch the selected channel. A and B select the channel.
+• Scroll over a dial or drag it up or down. V/div changes the vertical
+  scale. Time/div changes the interval across each square. DC preserves
+  the level. AC subtracts each channel’s average to reveal small changes.
+• A rising or falling trigger on A lines up repeated events. WAIT means
+  the signal has no matching edge. Free run lets the signal roll.
+• Reference overlays dashed lines for the same model in good condition.
+  Freeze with Space, turn on Cursors and drag markers 1 and 2. Compare
+  the time gap and the voltage change for each channel.
+• Esc returns to Tests. Scope use is optional. It leaves the five
+  official readings and your diagnosis for you to complete.
+
+
+TAKE YOUR OWN NOTES
+
+J → Measurements keeps the readings you recorded. Select Response to
+compare the live trials side by side. A laptop can have two healthy
+memory banks and one slow fan. Look for the fan speeds on the same row.
+A blank means you did not run that test on this assembly.
+
+J → My notes lets you mark any of the eight possible causes as likely or
+unlikely. Type a reminder and save it. Your pencil marks show up when you
+review the diagnosis. They never commit an answer. You can also use the
+pencil at the counter while carrying a device. Notes stay with that ticket.
+
+
+WORK BY HAND
+
+1             Driver. Hold the left button and make a small circle.
+              Loosen counterclockwise and tighten clockwise. An equipped
+              electric driver does the turn in one click. With assist,
+              click or press Enter twice for a full manual turn.
+2             Nylon pick. With all four screws out, press the edge and
+              slide around the entire seam. Follow the corners. If you
+              stop, resume at either gold end. With assist, click along
+              the rim or press Enter in steps.
+3             Tweezers for plugs, links and straightening bent retainers.
+4             Probes. In Parts, sample a component. Measure it again after
+              service. Open J → Measurements → Probe log to compare.
+Space         Put the tool down. An empty hand can lift a freed assembly.
+B             Full caddy, supplies, drivers and rework tools.
+              For a swab, hold and wipe across the dirty area. Keep
+              the tip down as the residue fades. Release on the part.
+V             Parts. With the cover off, see components still in place.
+              Release the screws and lift a part by hand. Only removed
+              pieces occupy the tray. A backed-out screw stays captive.
+              Lifting the board reveals a magnified area on the reverse.
+I             In Parts, point at a component and press I to turn it over.
+              Drag to rotate. Right-drag to pan. Scroll to zoom. Try Low
+              light and move the pointer to sweep across a surface.
+              Switch components with the left and right arrow keys.
+C             Microscope. Point at a part first when exploring on your own.
+L             Light.
+X / T         Focus the device or pull back to the whole workbench.
+D / Q         Open a drawer or switch to the other drawer.
+A             Organize tools.
+R             Reset the bench camera.
+U             Reopen an assembly after leaving the tester.
+Esc           Step back one view. F1 also offers Leave workbench.
+
+Right-drag to pan at any zoom. Scroll to zoom at the pointer. Left-drag
+empty mat to orbit. A part that resists may still be connected. Forcing it
+can bend a clip. Unnecessary interventions can reduce your repair grade.
+
+The tray accepts matching screws. S, M and L mean short, medium and long.
+F and C mean fine and coarse thread. In Engineering, choose the screw in
+the tray and use it at a matching seat. Captive screws stay in their wells.
+
+The inspection fixture reads one pair of contacts at a time. Select Ω
+for resistance or Vf for the diode check. Drag from contact A to B. A
+diode responds differently when you reverse the leads. A disconnected
+seat can read open even when the module is fine. Compare after refitting.
+For keyboard access choose a range and press Tab to focus the probes.
+Up and down choose A or B. Enter touches the selected contact. I or Esc
+returns to Parts. The first and latest readings stay in the log.
+
+If you need help with Maya, use H. Once the cover is off, point to the
+small white plug and use C. Use 3 to handle the plug and 2 to secure the
+lead. Inspect the routing before replacing the housing.
+
+With click and keyboard assist on, keep the target guide visible to
+use Enter inside a device. Press H to restore the guide if you hid it.
+
+Lift the board in Parts to check L1. For a white clip-in link, use the
+tweezers to remove it and fit a spare. Some Engineering tickets have
+a soldered link. Open its station with B or select it with tweezers.
+The free microsoldering practice board at Upgrades lets you try the
+whole sequence without risking a ticket. Follow the station interlocks.
+Clear both pads, transfer the part, add flux, solder and probe both sides.
+Bad joints and pad wear persist after you leave a customer repair.
+
+
+GET PAID
+
+Return every removed part and secure the housing. Open Tests again, connect
+and run the checks marked Retest. Only passed required checks count in
+the fraction. You can also record extra evidence. Engineering has a response
+test and a load test. Repeat every abnormal intake check. Review intake
+and retest side by side in J → Measurements. Spot readings alone cannot
+sign off a device. Failed the retest? Back out of Tests and reopen with U.
+
+Store and notify at the shelf. When the customer returns, take the matching
+device from its bay to pickup. The ticket pays here. Most customers
+collect tomorrow. Some ask for today, and Sunday supports same-day pickup.
+The deadline is for notifying the customer. Their arrival time is separate.
+
+A bench bonus pays at Store and notify. After Maya, finish manually on
+time at 95% or better to qualify. A focused diagnosis in up to three
+tests earns $2. Pinpoint the right fault in two tests on the first try in
+unguided Engineering for another $1. Open the rim in one stroke for $2.
+Fix both issues on a double fault for $2. For another $1, prove the same
+bad point reads normally after service. Record the customer’s fault on
+the live response test before opening the unit, then repeat it after
+repair. A failed response followed by a clean one earns another $2.
+You can earn up to $9 in Cozy and $10 in Engineering. The pickup slip
+shows what you already received.
+
+A perfect first return earns $43.75. The pickup grade sets the fee and tip.
+• 99–100% pays the full fee plus a 25% tip even when late.
+• 95–98% pays the full fee. You get a 10% tip if you finished on time.
+• 80–94% pays the full fee without a tip.
+• 60–79% pays half the fee. Below 60%, you lose the fee.
+
+Late work costs 5 reputation. On-time work at 95% or higher restores up
+to 2. At 45 reputation or higher, that work also earns 1 extra XP for a
+returning customer. The receipt itemizes materials, rental and Kit’s tab.
+
+Look for the day’s sponsor before choosing a ticket. Ten neighborhood
+events rotate. Maya’s starter controller is exempt. Eligible hand repairs
+at 90% or better earn another $10 to $17 at pickup if they’re on time.
+The sponsor is set on drop-off day. The bench bonus is paid just once.
+
+
+KIT, ROSA AND THE SHOP
+
+• You own an input dock. Carry a job to the yellow supply phone to buy or
+  borrow another tester. A $6 loan follows the job until handoff.
+  If you own all five testers, you can still earn Borrowed Time. Choose
+  Testers → Borrow for one job on a new ticket before taking readings.
+  Kit’s reference unit replaces yours only for that ticket. Collect it at
+  drop-off, finish the repair and return it to settle the $6 fee.
+• Overnight delivery is free. An extra trip today costs $5. Collect the
+  parcel by drop-off. Kit can advance one missing supply kit against a
+  future return. While the tab is open, the last parts for that ticket
+  stay reserved. The next pickup pays Kit first. Spare parts remain free
+  to use on other jobs. If all repairs in an older save are blocked, Kit
+  can carry the previous balance and cover one essential order. The phone
+  shows the combined amount before you agree.
+• After your first paid repair, the electric driver costs $25. Order it,
+  collect it and choose Equip. Switch with B. Click assist is separate.
+• Meet every arrival and answer each drop-off. Return or reschedule
+  eligible claims, then close with the wall switch. At the summary, choose
+  Start and the next weekday, or Keep working after hours. To return to
+  that summary, use the switch again or sit on the couch.
+• Every Sunday, meet Rosa at the parcel table. Pay $165 for rent and $15
+  for power before closing. If short, finish repairs and make returns.
+  Weekly profit includes the entire Sunday shift. Monday closes the
+  week’s books, including any last orders placed after the door shuts.
+  Handing back your keys ends the run only after confirmation.
+
+
+MAKE THE GARAGE YOURS
+
+Use E to pet Bean, use the brewer, sip coffee, water plants, open cabinets
+and operate lights. Hold right mouse to carry a loose object. Use the wheel
+to turn it. Release to drop, or Esc to cancel. Movable furniture has marked
+positions. The stereo has 25 tracks across lo-fi, hip-hop and country.
+
+Open the glass doors below the coffee bar. Use E on the old computer,
+pocket game, circuit card or fan. Each has a hands-on experiment. Match a rolling picture, tame a
+bouncing switch in Pine Post, trace a break and balance cooling with noise.
+Each has four setups. Your customers can wait while you experiment.
+
+Tab → Letters opens your postcards. You can also use the envelope hanging
+under the picture beside the couch. Pick a favorite to put its portrait on
+the wall. A neighbor leaves up to three cards for paid returns. Rosa writes
+after rent day and Kit follows your renovations.
+
+The Upgrades station is beside the stereo. Level 2 unlocks restoration
+for $32 and automatic shelf sorting. Level 3 unlocks the precision station
+for $125. Level 5 unlocks dual robot arms for $385. Higher levels cut cycle
+times. A manual return at 95% or better teaches the machine that procedure.
+You diagnose and verify at home. The arms repeat learned work between
+those checks. Later, your commercial crew can do entire jobs for you.
+
+Custom PCs unlock at level 5 after a profitable week with Rosa paid. Install
+the precision station and own a collected thermal probe. Open Upgrades →
+Custom PCs. Pick a client, match six components and check compatibility.
+The design studio gives instructions in text. In the service view, click
+a component or its numbered marker. You can also press 1–6 to select an
+action and Enter to perform it. To measure CPU heat, lift the cooler,
+attach the probe to the processor and put the cooler back. Set the mic
+at 1 m for noise and run the sustained test for 15 simulated minutes.
+Take all three readings and refit every part before you pin a draft to
+compare revisions. Empty every bay before changing cases. The customer
+funds the parts. Each accepted design pays its fee once.
+
+
+FROM GARAGE TO STOREFRONT
+
+There’s no rush to leave the garage. You keep the house, tools, customers
+and repair history when you expand. F4 → Locations shows the exact price
+and what you still need. All large career purchases leave $180 for Rosa
+plus any outstanding tab with Kit. Set the device in your hand on its
+shelf before travelling. The same shelf and till follow you.
+
+Pine & Third  Reach level 4, restore the garage, pay Rosa for a week
+              and return 12 repairs across at least six models. The small
+              store costs $695. Use the front switch to open or close.
+              Take a biscuit from the jar for Bean.
+Tramworks     Install the counter cobot and return all three field models
+              by hand. The old depot costs $2,580. Look for the new glass
+              lab, the production floor and a place for a print.
+
+With no debt to Kit, $875 covers the store and reserve. Save $1,040
+to get the first scanner too. At Pine & Third, choose F4 → Contracts →
+Review equipment to install the $165 spectral reader. Start with the
+bonded goods from the port.
+
+Completing all three models of a family by hand and buying
+the matching machinery opens the next scanner. The thermal camera costs
+$565. The dark-field microscope costs $2,650. The interference scope costs
+$15,800. Overview can take you straight to the next purchase or case.
+
+
+SPECIALIST BENCH
+
+Open for business at a store and set down any neighborhood ticket.
+F4 → Contracts lets you compare what has arrived. Flight hardware and
+unknown objects require Tramworks. Receive one instrument at a time.
+Esc leaves a case unfinished so you can resume it, even on another day.
+Returning it unfinished gives up the fee. Corrections stay on that offer.
+In Engineering, specialist intake closes at 5 PM. Keep the active case to
+work after hours or resume it tomorrow. Cozy intake stays open as long
+as the shop is open.
+
+You wake up at home each morning. Use F4 → Locations to return to your
+store. In Contracts, reopen your active case to pick up where you left
+off. The 5 PM cutoff applies to signing new jobs.
+
+• Move the control on the closed instrument and compare the response to
+  the reference. Try each setting. For instance, turn the deck’s speed
+  wheel and watch the take-up reel. A weak result matters as much as a
+  clean result. The log shows which of A, B and C can affect each test.
+• Disconnect the stand. Turn each keeper and lift the cover. Select
+  an installed module to open its reader. Align the marks and compare
+  the reading with its band. In Cozy, if several explanations still
+  fit, the log suggests a scan that can tell them apart. In Engineering,
+  choose the next scan yourself. Extra readings won’t reduce your fee.
+• Select the suspect modules and record your diagnosis. You may need
+  more than one. A clean call earns 15% above the quote in Cozy and
+  20% in Engineering. The first correction costs that premium. Further
+  corrections lower the fee. The job still pays at least 65%. Check
+  the new amount after a correction. Repeating the same mistake on
+  the same offer won’t reduce the fee twice.
+• Lift one module to the cradle. Follow its marks to tune a drive, seat
+  a ribbon, wipe contacts or trace a bond. On a bond or pearl path,
+  touching the wrong point can cost you a correction before you press
+  SET. A module costs at most one correction for calibration, including
+  failed SET checks. Use SET to verify, then FIT to put the card back
+  in its socket. Repeat for each affected module.
+• Fit the cover, fasten every keeper and reconnect. Run all three
+  settings again. After all three pass, check the On return amount.
+  Choose Return to contracts or press Esc to collect it.
+
+Left-drag to move a control. Right-drag to pan and scroll to zoom.
+Tab and Shift+Tab select a control. Arrows adjust it. Enter confirms.
+R resets the view. H toggles the guide. It highlights targets and, in
+Cozy, can reveal the suspects once the evidence is conclusive. Leave
+it off to solve the case yourself. J folds the log. F1 pauses the shift
+and opens controls. F3 reopens the log and gives a hint about the current
+control, reading or calibration. With sound off, F3 displays the line even
+when automatic tips and captions are off. Esc cancels a move or backs out.
+
+
+THE PRODUCTION FLOOR
+
+F4 → Automation manages mail and reception. The parcel cart starts the
+mail run when you buy it. Reception is a separate choice. Switch it on
+to let staff take eligible families at the front door. Staff arrange
+those pickups themselves. Tickets you’ve accepted stay yours. For personal
+repair achievements, switch reception to manual before opening. Work by
+the crew earns money but doesn’t count as your own bench work.
+
+Looking for a particular original fault? From day eight, each run has a
+shuffled cycle of 20 models. Leave space for at least three arrivals and
+take walk-ins yourself. Unlearned original faults get an extra chance on
+their day in the cycle. Passing on a job leaves it eligible next time.
+
+$215          Parcel cart. Starts with models and procedures you’ve done.
+$475          Counter cobot. Reception can take jobs the garage has learned.
+$1,120        Transfer line. Handles all local repairs and port recoveries.
+$4,450        Precision cell. Adds retired field and weather instruments.
+$18,800       Flight line. Adds all orbital work. Alien work stays by hand.
+
+Choose a division or mix the mail. A change affects the next parcel.
+Watch a package move from receiving to dispatch. Each fee covers parts
+and transport before the remainder hits the till. The machines work while
+you play during an open shift. Menus, skipped waits and time away from
+the game don’t generate cash. Incoming mail has a daily limit.
+
+
+LATE GAME    /    Story hints
+
+After the three crater instruments and the final line upgrade, make sure
+the crew has shipped a flight instrument. Try the Orbital lab mail run.
+Look in Overview for an unmarked parcel. For this last repair, the lab
+pays for the readings. The beacon stays with you. File your results,
+travel home and choose Sit with Bean at the couch.
+
+Choose Keep playing. Open F4 → Overview → Sky survey to help Pine Street
+school. Fund the night first. Only work returned after funding counts.
+Then do both of these in either order.
+
+• Return the requested alien instrument by hand.
+• Let the crew ship the requested number of matching parcels or return
+  one instrument from that category by hand.
+
+In the darkroom, drag or use the arrow keys. Shift moves ten
+pixels. Use the wheel or bracket keys to rotate. Align each gold cross
+with its blue ring, make the print and hang it at Tramworks. There are
+six fields in the album. Another tour brings fresh alignments.
+
+
+FIX CLUB
+
+From week two, once you have twin arms, open Upgrades → Fix Club.
+Sponsor a set of shared tools, then return two different models that
+meet the session goal. You keep the full customer fee. Hand service
+can include an electric driver. Robot repairs do not count. Your pair
+can span several weeks. Sessions are optional, at most one new session
+per week. The till keeps $180 for the next bill plus any debt to Kit.
+
+The cabinet beside the upgrade station fills out in four steps. Hand
+tools cost $245, precision sets $455, meters $685 and loan cases $960.
+Later sessions cost $215 for supplies and rotate through the four goals.
+Aim at the cabinet and interact to check your progress. Your ticket and
+pickup receipt also show which repairs count.
+
+
+TAKE A PHOTO
+
+Sunlight changes during the shift. Finish any action and put down what
+you’re carrying around the house. Press F8 while walking or paused. At
+the bench, finish the current gesture, close Tests and return to the mat
+with T before pressing F8. Use the wheel to zoom. Drag to look or turn
+and right-drag at the bench to pan. R resets the view. G toggles
+the grid. H hides the controls. Preview the light with the arrow keys.
+A preview leaves the shop clock alone. Press Enter to take a 2560 × 1440
+photo. In Album you can hang one beside the house keys, restore the original
+print or open your Photos folder. F8 returns you to work.
+
+
+SETTINGS AND SAVES
+
+Esc pauses while walking. M mutes. F11 toggles fullscreen. Options covers
+audio, display, key bindings, motion, guidance, speed and input assistance.
+Use the game’s Quit command. The campaign saves locally under
+
+%APPDATA%\Godot\app_userdata\TechSim - Build 4\home.save
+
+The previous good checkpoint is home.save.bak. Keep both files together.
+Build 3, Build 2 and M02 use separate folders. Choosing Copy and continue
+leaves the earlier campaign in place.
+
+Achievements tracks 50 career goals across five categories. Progress stays
+on this computer in achievements4.save even if you start a new career.
+Practice is separate. Back up the entire Build 4 folder for the campaign,
+achievements, photos and preferences.
+
+Build-4-Issues.md contains the issue list with spoilers. Choose Open field
+manual in Practice or Tab → Field notes to study interactive examples in
+your browser. You can also double-click Field Manual → TechSim Field
+Manual.html. Keep the Illustrations folder beside the HTML file.
+
+The fixtures, readings, temperatures, parts and procedures here are
+fictional game mechanics. Use the game for practice inside its simulation.

@@ -1,0 +1,61 @@
+TechSim    /    Neighborhood Repairs    /    Build 4
+Windows local playtest    •    December 2026
+
+Engine
+Godot 4.7.2 stable, Windows x86-64, GL Compatibility.
+See Godot-notices.txt for the Godot MIT license and component notices.
+
+Game and characters
+TechSim code, workshop, interface, service models, houses, fixtures, props,
+wardrobe and animation are assembled from local project materials and
+original procedural geometry. Existing approved Runway assets supply base
+character meshes and selected props. The characters share rigged bodies,
+costume variants and animation made for this project. The dialogue portraits
+are rendered directly from those models. Existing ImageGen studies supply
+rug, bark and branch textures. The legacy street plate remains in the
+archived environment asset and is disabled in this build. Signs use
+rendered lettering. The changing sunlight, porch windows, cabinet experiments
+and their diagrams are generated in the game. Photo mode renders a clean
+second view of this scene. The achievement emblems are 50 original vector
+drawings made with production/insignia4.py. The interface uses the system fonts on the computer.
+
+Illustration and close-ups
+The title picture, record sleeves, workshop illustrations and selected
+field notes use original images created for this build with Runway. The
+eight 3840 × 2160 story illustrations also use Runway. Crops come from
+those same masters. The two storefronts, their interiors, machines and
+specialist instruments use local 3D models. The 64 plates in the offline
+manual combine original illustrations with local device and component
+renders. Its 13 additional instrument portraits show the 3D models.
+The service close-ups include local Cycles renders from working geometry.
+The school observatory’s six sky fields are original, procedural images.
+See production/darkroom4.py and the live registration shader. The renovation comparisons come from the playable
+garage. Diagrams, gauges and practice turntables run inside the game.
+Illustrations teach a fault family. Follow the model at the workbench
+for the exact placement of a part.
+
+Sound
+Sunpatch, Benchlight and Porchlight are the original local tracks. The
+22 additional instrumentals were created for this game using Sound.
+Workshop ambience, contact recordings, the Mechanical B transaction edits
+and Chrome arrival bell are retained. Home sounds and device cues use
+local processing, synthesis and the project contact recordings. The 128
+dialogue clips use original scripts for 17 characters with synthetic
+preset voices via Eleven v4 on Runway. Editing, leveling, separation and
+mixing took place locally. The 171 first-person repair and story cues use original
+scripts and one synthetic preset voice via Sound. Their level, timing and
+in-game captions were prepared for TechSim. Music and speech are packaged
+for offline play.
+
+CC0 source materials
+ambientCG  https://ambientcg.com/
+Wood049, Wood066, WoodFloor040, Concrete030, Concrete034, Bricks059,
+Plaster001, Fabric036, Metal032, Rubber004, Leather001, Grass001,
+Ground037 and Road007. The project material builder lists the scan library.
+Poly Haven  https://polyhaven.com/a/studio_small_08
+Studio Small 08 reflection panorama.
+
+Reuse
+The CC0 designation applies to the listed source materials only. The engine
+license applies to Godot. This package is for local playtesting. Check project
+asset permissions separately before public distribution.

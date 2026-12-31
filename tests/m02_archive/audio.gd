@@ -1,0 +1,50 @@
+extends "res://tests/shift.gd"
+## Input-level regression checks. A second generic click fails the exact counts.
+func expect(counts:Dictionary):
+	check(game.cues.played==counts,"heard only "+str(counts)+" / actual "+str(game.cues.played))
+	game.cues.played.clear()
+
+func run():
+	game=preload("res://main.tscn").instantiate()
+	root.add_child(game)
+	await frames(9)
+	check(game.shop.save_path==path,"isolated fixture")
+	game.start(false)
+	await frames()
+	await enter("phone")
+	game.cues.played.clear()
+	await button("T22 display flex")
+	expect({"review":1})
+	await button("Back to catalog")
+	expect({"catalog":1})
+	await button("T22 display flex")
+	await key(KEY_ESCAPE)
+	expect({"review":1,"back":1})
+	await button("T22 display flex")
+	game.cues.played.clear()
+	await button("Confirm purchase")
+	expect({"supply":1})
+	check(game.d.stock.ribbon==1 and game.d.cents==400,"only one purchase")
+	game.desk.purchase("ribbon")
+	expect({"error":1})
+	game.buy(true)
+	expect({"error":1})
+	check(game.d.cents==400 and not game.d.powered,"failed purchases cost nothing")
+	game.cues.adjust("Interface",0)
+	game.cues.play("supply")
+	game.cues.play("pick")
+	expect({"pick":1})
+	game.cues.adjust("Interface",80)
+	game.cues.adjust("Tools",0)
+	game.cues.play("pick")
+	game.cues.play("supply")
+	expect({"supply":1})
+	game.cues.muted=true
+	game.cues.play("paid")
+	expect({})
+	for pool in game.cues.voices.values():
+		for player in pool:
+			if not player.stream or player.stream.get_length()<=0:
+				check(false,"missing stream")
+	print("PASS audio / voices ",game.cues.voice_pool)
+	game.quit_game()

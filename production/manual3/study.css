@@ -1,0 +1,82 @@
+/* Field studies use the same paper, meter ink and measurement typography. */
+.accessPath{font-weight:650;color:var(--leaf);line-height:1.75}
+.macroLinks:not(:empty){display:flex;flex-wrap:wrap;gap:9px;margin:22px 0}
+.macroLinks h3{flex-basis:100%;margin:0}
+.macroLinks button{padding:9px 13px;font-size:.97rem}
+#fixtureLesson figure,#specialists figure{margin:0;min-width:0}
+#fixtureLesson figcaption,#specialists figcaption{margin:12px 0 0}
+#otherHardware,#otherHardware .split,#studioKeys{margin-top:18px}
+#specialists figcaption{color:var(--muted);font-size:.96rem}
+#specialists figcaption strong{color:var(--leaf);font:700 1rem/1.64 var(--mono)}
+#fixturePair .method{padding:16px 18px;margin:20px 0 0;background:var(--soft);border-radius:12px}
+#fixturePair .method b,#pathLesson b{color:var(--leaf)}
+#fixturePair .split{align-items:start}
+#fixtureTabs,.contractRow{margin-bottom:15px}
+#specialists .bars{margin:18px 0;gap:9px}
+#contractTabs{padding-bottom:17px;border-bottom:1px solid var(--edge)}
+#contractTabs button,#modelTabs button{padding:9px 17px}
+#contractTabs button[aria-label$="hidden"]{border-style:dashed;border-color:#67887a}
+.contractRow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.contractRow button{margin:-10px 0}
+#modelTabs button{font-weight:600}
+#modelTabs button[aria-pressed=true]{background:var(--soft);color:var(--ink);border-color:var(--leaf);box-shadow:inset 0 -3px var(--leaf)}
+.deviceStudy{grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);align-items:start}
+#fieldName{margin-top:0}
+.fieldData p{line-height:1.36}
+.trialGrid{padding:9px 10px 10px;background:var(--ink);border-radius:12px;margin:16px 0 12px;color:var(--page)}
+.trialGrid>*{display:grid;width:100%;grid-template-columns:1fr .62fr 1.04fr;gap:5px;text-align:left;align-items:center;font:700 1.05rem/1.24 var(--mono);padding:9px 14px}
+.trialGrid>*>span:nth-child(2){text-align:center}
+.trialGrid>*>span:last-child{text-align:right}
+.trialGrid button span:last-child{color:var(--mint)}
+.trialGrid button[aria-pressed=true]{background:#28504b;box-shadow:inset 4px 0 var(--warm)}
+.trialGrid button[aria-pressed=true] span:first-child{color:var(--warm)}
+.trialGrid button:focus-visible{box-shadow:none;outline-color:var(--warm);outline-offset:-2px}
+.trialGrid .trialHead.meta{color:#c7e2d8;font-size:.83rem;padding-block:3px 7px}
+#pathLesson{min-height:4.12em}
+.fieldMethod{border-block:1px solid var(--edge);padding:22px 0;margin-top:15px;margin-bottom:-1px}
+.fieldMethod h3,.fieldCards h3{margin-top:9px}
+.fieldCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:0 0 15px}
+.fieldCards>div{border-radius:12px;padding:20px;background:var(--bright);border:1px solid var(--edge)}
+#entryRoute .cost{font:700 1rem/1.4 var(--mono);color:var(--leaf);white-space:nowrap}
+.spoiler p{margin:5px 0 18px}
+.spoiler .grouped{flex-wrap:wrap}
+.servicePrimer .flow{margin-bottom:23px}
+.surveySteps{padding-block:4px 10px}
+@media(hover:hover){
+ .trialGrid button:hover{background:#38655d}
+}
+@media(max-width:960px){
+ .deviceStudy{grid-template-columns:1fr 1fr}
+ #contractTabs button,#modelTabs button{padding-inline:12px}
+ .trialGrid>*{padding-inline:10px}
+}
+@media(max-width:820px){
+ .deviceStudy,.fieldCards{grid-template-columns:minmax(0,1fr)}
+ .fieldCards{gap:9px}
+ #pathLesson{min-height:0}
+ .fieldMethod{margin-top:22px}
+}
+@media(max-width:610px){
+ #specialists .bars,#fixtureTabs{gap:7px}
+ #contractTabs button,#modelTabs button{padding:8px}
+ .fieldCards>div{padding:14px}
+ .trialGrid{padding:8px}
+ .trialGrid>*{font-size:.95rem;padding-inline:8px}
+ .trialGrid .trialHead.meta{font-size:.75rem}
+ .spoiler .grouped>*{flex-basis:100%}
+}
+@media(max-width:420px){
+ header .wrapper{display:grid;grid-template-columns:1fr 1fr}
+ nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 6px}
+ nav button{grid-column:span 2}
+ nav button:nth-child(n+4){grid-column:span 3}
+ nav button[aria-current]::after{left:12%;right:12%}
+ .trialGrid>*{padding-inline:7px}
+}
+@media(max-width:355px){
+ .trialGrid>*{font-size:.89rem;padding-inline:6px}
+}
+@media print{
+ #contractTabs,#modelTabs,#fixtureTabs,.macroLinks,.spoiler,#hideStory{display:none}
+ #fixturePair figure,.fieldCards>div{break-inside:avoid}
+}

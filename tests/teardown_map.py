@@ -1,0 +1,143 @@
+"""Extract assembly ownership only, leaving imported geometry and art untouched.
+
+First run tests/teardown_map.gd in Godot. Here we evaluate the existing
+deterministic model constructors offline, instrumenting the calls that made
+each triangle. Matched triangle ranges over the Godot importer order are
+saved in a small GDScript table for runtime. No scene or GLB is re-exported.
+"""
+import collections
+import json
+from pathlib import Path
+import struct
+import sys
+import numpy as np
+from scipy.spatial import cKDTree
+
+sys.path.insert(0,str(Path("production").resolve()))
+import inside_gear as gear
+
+old = gear.Part.batch
+batches = collections.defaultdict(list)
+fasteners = collections.defaultdict(dict)
+def classify(kind, name):
+    source = sys._getframe(2)
+    head = None
+    while source:
+        method=source.f_code.co_name
+        n=source.f_lineno
+        d=source.f_locals
+        if method=="screw":
+            p=d["p"]
+            xyz=p.origin + p.R @ [d["x"],d["y"],d["z"]]
+            head=tuple(round(float(v),4) for v in xyz)
+        elif method=="standoff":
+            return "frame"
+        elif method=="s2_fan":
+            key="aux3" if name=="Fan" else "frame"
+            break
+        elif method=="s2_board":
+            # The M.2 card leaves both the connector and fan header behind.
+            key="aux2" if 581<=n<=585 else "aux0" if 593<=n<=601 or n==604 else "main"
+            break
+        elif method=="s2_heat":
+            key="aux1" if n>=633 else "main"
+            break
+        elif method=="c1_frame":
+            # The two return flanges belong to the roof of the case.
+            key="aux7" if 790<=n<=795 or n==799 else "aux6"
+            break
+        elif method=="c1_ram":
+            # DIMM cards slide free of the opposed latches.
+            key="aux"+str(1+d["index"]) if 850<=n<=857 else "main"
+            break
+        elif method=="c1_socket":
+            # Only the substrate and IHS leave the socket. Keep ownership
+            # of the four retention screws stable for existing tickets.
+            key="aux5" if 897<=n<=904 or head else "frame" if n>=925 else "main"
+            break
+        elif method=="c1_board":
+            key="main"
+            break
+        elif method=="c1_power":
+            key="aux3"
+            break
+        elif method=="c1_graphics":
+            key="aux0"
+            break
+        elif method=="t22_sheet":
+            key="frame"
+            break
+        elif method=="t22_speakers":
+            key="aux1" if d["side"]<0 else "aux2"
+            break
+        elif method=="t22_boards":
+            key="aux0" if n>=1626 else "main"
+            break
+        elif method=="t22_wires":
+            key="frame"
+            break
+        elif method=="t22_zif":
+            key="aux0" if d["i"] else "main"
+            break
+        source=source.f_back
+    else: raise RuntimeError((kind,name))
+    if head:
+        ids=fasteners[kind]
+        if head not in ids:
+            ids[head]="stud_"+key+"_"+str(sum(v.startswith("stud_"+key+"_") for v in ids.values()))
+        key=ids[head]
+    return key
+
+def receive(self,m,v,n,t,*a,**kw):
+    old(self,m,v,n,t,*a,**kw)
+    if self.name in ["Inside","Fan"] and np.asarray(t).size:
+        batches[self.file.key,self.name,m].append(classify(self.file.key,self.name))
+
+gear.Part.batch = receive
+result={}
+def bake(model):
+    for name in ["Inside","Fan"]:
+        if name not in model.parts: continue
+        path=Path("build/three")/(model.key+"_"+name+".bin")
+        data=path.open("rb")
+        def u(): return struct.unpack("<I",data.read(4))[0]
+        groups=model.parts[name].groups
+        assert len(groups)==u()
+        table=[]
+        biggest=0
+        for m,(vs,ns,ts,uvs,cs,count) in groups.items():
+            source=np.concatenate(vs)[np.concatenate(ts)].mean(1)
+            per_batch=batches[model.key,name,m]
+            assert len(per_batch)==len(ts)
+            layout=np.repeat(per_batch,[len(t) for t in ts])
+            vertices=np.frombuffer(data.read(u()),dtype="<f4").reshape(-1,3)
+            indices=np.frombuffer(data.read(u()),dtype="<u4").reshape(-1,3)
+            dest=vertices[indices].mean(1)
+            distance,match=cKDTree(source).query(dest)
+            biggest=max(biggest,distance.max())
+            assert distance.max()<.03,(model.key,name,m,distance.max())
+            values=layout[match]
+            starts=np.r_[0,1+np.nonzero(values[:-1]!=values[1:])[0]]
+            ends=np.r_[starts[1:],len(values)]
+            table.append([[str(values[i]),int(3*j)] for i,j in zip(starts,ends)])
+        data.close()
+        result[model.key+"_"+name]=table
+        print(model.key,name, 'maximum matching difference',round(biggest,5))
+gear.Electronics.finish = bake
+for build in [gear.console,gear.pc,gear.tv]:
+    build()
+with Path("bench/assembly_map.gd").open("w",encoding="utf8",newline="\n") as out:
+    out.write("extends RefCounted\n## Triangle ownership in existing imported surfaces. Generated by tests/teardown_map.py.\n")
+    out.write("const GROUPS := {\n")
+    for name,table in result.items():
+        out.write('    "' + name + '":[\n')
+        for ranges in table:
+            out.write("        "+json.dumps(ranges,separators=(",",":"))+",\n")
+        out.write("    ],\n")
+    out.write("}\nconst STUDS := {\n")
+    for kind,items in fasteners.items():
+        out.write('    "' + kind + '":{\n')
+        for pos,identity in items.items():
+            out.write('        "' + identity + '":Vector3'+str(pos)+',\n')
+        out.write("    },\n")
+    out.write("}\n")

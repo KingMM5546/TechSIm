@@ -1,0 +1,114 @@
+/* Captured instrument. The drawing uses physical CSS pixels at every width. */
+#scope{--a:#91ecbf;--b:#ffcc7d;--screen:#0d3030;--frost:#c5dcd0}
+#scopeSummary{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#scopeSummary svg{color:var(--leaf)}
+#scopeSummary .meta{font-size:.78rem;color:var(--muted)}
+.scope-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(326px,33%,416px);gap:14px;align-items:stretch;margin:9px 0 0}
+.scope-screen,.scope-settings{border-radius:var(--round);min-width:0}
+.scope-screen{padding:18px clamp(14px,1.7vw,24px);color:var(--page);background:var(--screen);box-shadow:inset 0 0 0 1px #274c45;display:flex;flex-direction:column;justify-content:space-between}
+.scope-heading,.scope-legend,.scope-foot{display:flex;align-items:baseline;justify-content:space-between;gap:4px 14px;flex-wrap:wrap}
+.scope-heading .meta{color:var(--warm)}
+#scopePeriod,.scope-legend,#scopeValues{font:600 .9rem/1.35 var(--mono);font-variant-numeric:tabular-nums}
+#scopePeriod,.scope-legend{color:var(--frost)}
+#scopePlot{height:clamp(266px,22vw,340px);min-width:0;cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none;margin-top:4px}
+#scopePlot svg{display:block;width:100%;height:100%;overflow:visible;font-family:var(--mono);font-size:13px;pointer-events:none}
+.scope-ruler{margin:0 8px 0 31px}
+#scopeCursor{padding:0;width:100%;height:44px;margin:0;display:block;cursor:ew-resize;accent-color:var(--warm);background:transparent;border:none}
+#scopeCursor:focus-visible{outline-color:var(--warm);box-shadow:none}
+.scope-legend{justify-content:flex-start;font-size:.86rem;padding-bottom:11px}
+.scope-legend span{display:inline-flex;align-items:center;gap:8px}
+.scope-legend span:not(:last-child)::before{content:"";display:inline-block;width:21px;border-bottom:2px solid}
+.scope-legend #scopeRefLegend::before{border-bottom-style:dashed}
+#scopeRange{margin-left:auto;color:var(--frost)}
+#scopeRange.clipped{color:var(--warning)}
+#scopeValues{padding-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #49706a}
+#scopeValues>div{min-width:0;display:flex;flex-direction:column;gap:1px}
+#scopeValues>div+div{border-left:1px solid #41635f;padding-left:clamp(12px,2vw,25px)}
+#scopeValues span:last-child{color:var(--frost);font-size:.91rem}
+#scopeValues strong{font-size:clamp(1.15rem,1.75vw,1.56rem);white-space:nowrap;letter-spacing:-.04em}
+#scopeValues .scope-a{color:var(--a)}
+#scopeValues .scope-b{color:var(--b)}
+#scopeValues .scope-key{font-size:.97rem}
+.scope-settings{padding:19px;background:#f1efda;border:1px solid #c4cdb8;display:flex;flex-direction:column;justify-content:space-between;gap:11px}
+.scope-controls,#scopeEvents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.scope-controls label{min-width:0;gap:5px}
+.scope-controls label>span{display:flex;align-items:center;gap:8px}
+.scope-controls i{display:inline-block;width:12px;height:12px;border:2px solid var(--ink);background:var(--a);border-radius:50%}
+.scope-controls label:nth-child(2) i{background:var(--b)}
+.scope-settings select{min-width:0;padding-inline:9px;border-color:#92a898;cursor:pointer}
+.scope-settings button{font-size:.975rem;line-height:1.2;color:var(--ink);background:var(--bright);border:1px solid #a5b9a6;padding:7px}
+.scope-settings [aria-pressed=true]{background:var(--ink);color:var(--page);border-color:var(--ink);box-shadow:inset 0 -3px var(--warm)}
+#scopePanGroup{display:grid;gap:0}
+#scopePanGroup span{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#scopeStart{font-family:var(--mono)}
+#scopePan{display:block;padding:0;margin:0;border:0;background:transparent;accent-color:var(--leaf);cursor:ew-resize}
+#scopeCoupling{font-size:.91rem;color:var(--muted);line-height:1.35}
+.scope-jump{border-top:1px solid #bdc8b2;padding-top:14px}
+.scope-jump .meta{color:var(--muted);margin-bottom:10px}
+#scopeEvents button{display:flex;align-items:center;gap:8px;text-align:left}
+#scopeEvents b{display:inline-grid;place-content:center;font:700 .89rem/1 var(--mono);min-width:25px;height:25px;color:var(--leaf);background:var(--soft);border-radius:6px}
+#scopeEvents button[aria-current=true]{border-color:var(--leaf);background:#dcebd9}
+#scopeEvents button[aria-current=true] b{background:var(--leaf);color:#fff}
+.scope-tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin:24px 0 16px}
+.scope-tips p,.scope-foot{font-size:1rem;color:var(--muted)}
+.scope-foot{border-top:1px solid var(--edge);padding-top:8px}
+.scope-foot button{flex:none}
+.scope-tips h3{margin-top:0}
+.cabinet-notes{margin-top:18px}
+.cabinet-notes h2{margin-bottom:14px}
+.cabinet-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.cabinet-cards>div{border-radius:13px;background:var(--soft);padding:17px}
+.cabinet-cards h3{margin:7px 0 9px}
+.cabinet-cards p{font-size:1rem}
+@media(hover:hover){
+ .scope-settings button:not([aria-pressed=true]):hover,#scopeEvents button:hover{background:#d8e8d3;border-color:var(--leaf)}
+ .scope-settings [aria-pressed=true]:hover{background:#28524c}
+}
+@media(max-width:1030px){
+ .scope-layout{grid-template-columns:minmax(0,1fr) 300px;gap:10px}
+ .scope-settings{padding:13px}
+ .scope-settings button{font-size:.92rem}
+ .scope-controls,#scopeEvents{gap:8px}
+ .scope-settings select{padding-inline:5px}
+ .cabinet-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:875px){
+ .scope-layout,.scope-tips{grid-template-columns:minmax(0,1fr)}
+ .scope-settings{padding:16px}
+ .scope-controls,#scopeEvents{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .scope-settings button{font-size:.97rem}
+ .scope-tips h3{margin-bottom:6px}
+ #scopePlot{height:clamp(238px,45vw,316px)}
+}
+@media(max-width:670px){
+ .scope-controls,#scopeEvents{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .scope-layout{gap:9px}
+ .scope-settings{gap:12px}
+ #scopeValues>div+div{padding-left:10px}
+ .scope-legend{gap:3px 12px}
+ #scopeRange{margin-left:0}
+}
+@media(max-width:490px){
+ .scope-screen,.scope-settings{padding:13px 11px;border-radius:13px}
+ #scopePlot{height:230px}
+ .scope-heading .meta,#scopePeriod{font-size:.82rem}
+ #scopeValues>div+div{padding-left:7px}
+ #scopeValues .scope-key,#scopeValues span:last-child,.scope-legend{font-size:.8rem}
+ #scopeValues strong{font-size:1.05rem}
+ .scope-legend{gap:3px 10px}
+ .scope-legend span{gap:5px}
+ .scope-legend span:not(:last-child)::before{width:15px}
+ .cabinet-cards{grid-template-columns:minmax(0,1fr)}
+ #scopeSummary{gap:8px}
+}
+@media(max-width:374px){
+ .scope-heading .meta,#scopePeriod,.scope-legend,#scopeValues .scope-key,#scopeValues span:last-child{font-size:.75rem}
+ #scopeValues strong{font-size:.915rem}
+ #scopePlot{height:214px}
+ .scope-controls label,.scope-settings button{font-size:.895rem}
+ .scope-controls,#scopeEvents{gap:7px}
+ #scopeEvents button{gap:6px;padding-inline:5px}
+ #scopeEvents b{min-width:21px;height:21px}
+ #scopeSummary svg{display:none}
+ #scopeSummary .meta{font-size:.7rem}
+}
